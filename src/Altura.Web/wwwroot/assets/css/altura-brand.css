@@ -1,0 +1,42 @@
+/* =====================================================================
+   Altura brand RECOLOUR — loaded AFTER altura.css so these rules win.
+   This ONLY recolours the existing template (orange -> sharp blue + yellow).
+   It does NOT change any layout, markup or classes.
+   Colours are a DRAFT: update the five values below once the official
+   brand colours are confirmed.
+   ===================================================================== */
+
+:root {
+    --alt-blue: #0B54CE;        /* sharp blue (primary) */
+    --alt-blue-dark: #083B91;
+    --alt-blue-deep: #06224F;
+    --alt-yellow: #FFC400;      /* sharp yellow (accent) */
+    --alt-yellow-dark: #E6AC00;
+
+    /* Re-point the template's own theme variables to Altura blue */
+    --thm-base: #0B54CE;
+    --thm-base-rgb: 11, 84, 206;
+    --thm-primary: #0B54CE;
+    --thm-primary-rgb: 11, 84, 206;
+}
+
+/* Yellow accents on the template's small tagline / accent elements */
+.section-title__tagline,
+.section-title__tagline span,
+.about-one__tagline,
+.block-title span { color: var(--alt-yellow-dark) !important; }
+
+.section-title__tagline .left,
+.section-title__tagline .right { background-color: var(--alt-yellow) !important; }
+
+/* Buttons: blue by default, yellow on hover */
+.thm-btn { background-color: var(--alt-blue); }
+.thm-btn:hover { background-color: var(--alt-yellow); color: var(--alt-blue-deep); }
+
+/* Optional yellow CTA variant (add class "thm-btn--accent" in markup if wanted) */
+.thm-btn--accent { background-color: var(--alt-yellow); color: var(--alt-blue-deep); }
+.thm-btn--accent:hover { background-color: var(--alt-blue); color: #fff; }
+
+/* Links */
+a { color: var(--alt-blue); }
+a:hover { color: var(--alt-yellow-dark); }
