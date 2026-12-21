@@ -6,9 +6,8 @@ preserved; the project adds a maintainable C# foundation (Entity Framework Core 
 ASP.NET Core Identity) ready to grow into database-driven content, enquiries, an admin area
 and a future customer portal.
 
-> This migration lives on the branch `feature/aspnetcore-razor-migration`. The original
-> static template is preserved in `altura-html-files/` for reference until the migration is
-> reviewed and merged.
+> The original static Altura template has been migrated into this ASP.NET Core application
+> and removed from the repository.
 
 ## Technology
 
@@ -112,9 +111,7 @@ Deploy the contents of `./publish` to any ASP.NET Core-capable host, and set the
 - HTTPS/TLS (most platforms provide managed certificates). Keep the existing Microsoft 365
   **email DNS records** intact when pointing the domain at the web host.
 
-## Original template (preserved)
+## Background
 
-`altura-html-files/` (the original static site) and the Node `http-server` preview
-(`package.json`) remain for reference and comparison during review. They are **not** part of
-the ASP.NET Core application and can be removed once this migration is approved and merged.
-See `DEPENDENCIES.md` and `ALTURA_TECHNICAL_AUDIT.md` for background.
+See `DEPENDENCIES.md` (library/asset inventory) and `ALTURA_TECHNICAL_AUDIT.md`
+(pre-migration technical audit) for background on the original template.
