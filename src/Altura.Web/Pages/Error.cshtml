@@ -1,0 +1,189 @@
+@page
+@{
+    ViewData["Title"] = "error Page | Altura Risk & Compliance";
+}
+
+
+    <div class="preloader">
+        <img class="preloader__image" width="60" src="/assets/images/loader.png" alt="" />
+    </div>
+
+    <!-- /.preloader -->
+    <div class="page-wrapper">
+
+        @await Html.PartialAsync("_Header")
+
+
+        <div class="stricky-header stricky-header--style4 stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div><!-- /.sticky-header__content -->
+        </div><!-- /.stricky-header -->
+
+        <!--Page Header Start-->
+        <section class="page-header clearfix"
+            style="background-image: url(/assets/images/backgrounds/page-header-bg.jpg);">
+            <div class="container">
+                <div class="page-header__inner clearfix">
+                    <h2 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">404</h2>
+                    <ul class="thm-breadcrumb list-unstyled wow slideInUp animated" data-wow-delay="0.3s"
+                        data-wow-duration="1500ms">
+                        <li><a href="/">Home</a></li>
+                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i></li>
+                        <li>404</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!--Page Header End-->
+
+        <!--Error Page Start-->
+        <section class="error-page">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="error-page__inner">
+                            <div class="error-page__img wow slideInRight" data-wow-delay="500ms"
+                                data-wow-duration="2500ms">
+                                <img src="/assets/images/resources/error-img.png" alt="" />
+                            </div>
+                            <div class="error-page__content text-center wow slideInUp" data-wow-delay="0ms"
+                                data-wow-duration="1500ms">
+                                <h2>OPPS!</h2>
+                                <h3>This Page Are Can’t Be Found</h3>
+                                <div class="error-page__btn">
+                                    <span class="thm-btn">Go To Home<i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Error Page End-->
+
+
+        <!--Features One Start-->
+        <section class="features-one features-one--features-five clearfix">
+            <div class="container">
+                <div class="row">
+                    <!--Start Single Features One -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <div class="features-one__single wow fadeInLeft animated animated" data-wow-delay="00ms"
+                            data-wow-duration="1500ms">
+                            <div class="features-one__single-left">
+                                <div class="features-one__single-left-icon">
+                                    <img src="/assets/images/icon/features-v1-icon1.png" alt="" />
+                                </div>
+                                <div class="features-one__single-left-text">
+                                    <h4><a href="#">Guide to Becoming a Digital<br>First Organization</a></h4>
+                                </div>
+                            </div>
+                            <div class="features-one__single-right">
+                                <div class="features-one__single-right-btn">
+                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Features One -->
+                    <!--Start Single Features One -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <div class="features-one__single wow fadeInRight animated animated" data-wow-delay="00ms"
+                            data-wow-duration="1500ms">
+                            <div class="features-one__single-left">
+                                <div class="features-one__single-left-icon">
+                                    <img src="/assets/images/icon/features-v1-icon2.png" alt="" />
+                                </div>
+                                <div class="features-one__single-left-text">
+                                    <h4><a href="#">We’re Committed to Creating<br>Change That Matters</a></h4>
+                                </div>
+                            </div>
+                            <div class="features-one__single-right">
+                                <div class="features-one__single-right-btn">
+                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Features One -->
+                </div>
+            </div>
+        </section>
+        <!--Features One End-->
+
+        <!--Start Footer One-->
+        @await Html.PartialAsync("_Footer")
+        <!--End Footer One-->
+
+
+
+
+
+    </div><!-- /.page-wrapper -->
+
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="/" aria-label="logo image"><img src="/assets/images/resources/logo-1.png" width="155"
+                        alt="" /></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="icon-phone-call"></i>
+                    <a href="mailto:needhelp@@packageName__.com">needhelp@@altura.com</a>
+                </li>
+                <li>
+                    <i class="icon-letter"></i>
+                    <a href="tel:666-888-0000">666 888 0000</a>
+                </li>
+            </ul><!-- /.mobile-nav__contact -->
+            <div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div><!-- /.mobile-nav__social -->
+            </div><!-- /.mobile-nav__top -->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <!-- /.search-popup__overlay -->
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label><!-- /.sr-only -->
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn2">
+                    <i class="icon-magnifiying-glass icon-search"></i>
+                </button>
+            </form>
+        </div>
+        <!-- /.search-popup__content -->
+    </div>
+    <!-- /.search-popup -->
+
+
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
+
+
+    <!-- template js -->
+    

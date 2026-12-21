@@ -1,0 +1,315 @@
+@page
+@{
+    ViewData["Title"] = "Team Details | Altura Risk & Compliance";
+}
+
+
+    <div class="preloader">
+        <img class="preloader__image" width="60" src="/assets/images/loader.png" alt="" />
+    </div>
+
+    <!-- /.preloader -->
+    <div class="page-wrapper">
+
+        @await Html.PartialAsync("_Header")
+
+
+        <div class="stricky-header stricky-header--style4 stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div><!-- /.sticky-header__content -->
+        </div><!-- /.stricky-header -->
+
+        <!--Page Header Start-->
+        <section class="page-header clearfix"
+            style="background-image: url(/assets/images/backgrounds/page-header-bg.jpg);">
+            <div class="container">
+                <div class="page-header__inner clearfix">
+                    <h2 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">Team Details
+                    </h2>
+                    <ul class="thm-breadcrumb list-unstyled wow slideInUp animated" data-wow-delay="0.3s"
+                        data-wow-duration="1500ms">
+                        <li><a href="/">Home</a></li>
+                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i></li>
+                        <li>Team Details</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!--Page Header End-->
+
+
+        <!--Team Details One Start-->
+        <section class="team-details-one">
+            <div class="container">
+                <div class="row">
+                    <!--Start Team Details One Left-->
+                    <div class="col-xl-6">
+                        <div class="team-details-one__left">
+                            <div class="team-details-one__left-img">
+                                <img src="/assets/images/team/team-details-one-img1.jpg" alt="" />
+                            </div>
+                            <div class="team-details-one__left-title text-center">
+                                <h2><a href="#">Robert M. Cashin</a></h2>
+                                <p>Senior Marketing Officer</p>
+                                <ul class="social-icon list-unstyled">
+                                    <li><a href="#"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-behance" aria-hidden="true"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Team Details One Left-->
+                    <!--Start Team Details One Right-->
+                    <div class="col-xl-6">
+                        <div class="team-details-one__right">
+                            <div class="team-details-one__right-top-text">
+                                <h2>Information</h2>
+                                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusant doloremque
+                                    laudantium totam rem aperiam, eaque ipsa quae ab illo inventore verit quasi
+                                    architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia
+                                    voluptas sit aspe aut odit aut fugit sed quia consequuntur</p>
+                            </div>
+                            <div class="team-details-one__right-bottom">
+                                <div class="title">
+                                    <h3>Best Skills</h3>
+                                    <p>Accusant doloremque laudantium totam aperiam eaque ipsa quae abillo inventore
+                                        verite</p>
+                                </div>
+                                <div class="progress-box">
+                                    <div class="row">
+                                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                            <div class="progress-block">
+                                                <div class="inner-box style2">
+                                                    <div class="graph-outer">
+                                                        <input type="text" class="dial" data-fgColor="#f94d1c"
+                                                            data-bgColor="#feede8" data-width="130" data-height="130"
+                                                            data-linecap="normal" value="78">
+                                                        <div class="inner-text count-box"><span class="count-text"
+                                                                data-stop="78" data-speed="2000"></span><span
+                                                                class="count-Parsent">%</span></div>
+                                                        <div class="title">
+                                                            <h5>Business Strategy</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                            <div class="progress-block style2">
+                                                <div class="inner-box">
+                                                    <div class="graph-outer">
+                                                        <input type="text" class="dial" data-fgColor="#f94d1c"
+                                                            data-bgColor="#feede8" data-width="130" data-height="130"
+                                                            data-linecap="normal" value="96">
+                                                        <div class="inner-text count-box"><span class="count-text"
+                                                                data-stop="96" data-speed="2000"></span><span
+                                                                class="count-Parsent">%</span></div>
+                                                        <div class="title">
+                                                            <h5>Career Development</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Team Details One Right-->
+                </div>
+            </div>
+        </section>
+        <!--Team Details One End-->
+
+        <!--Why Choose One Start-->
+        <section class="why-choose-one why-choose-one-team-details">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6">
+                        <div class="why-choose-one__content">
+                            <div class="why-choose-one__content-top">
+                                <h2>How Can Help You</h2>
+                                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusant doloremque
+                                    laudantium totam aperi eaque ipsa quae nventore veritquasi architecto beatae</p>
+                            </div>
+                            <ul class="why-choose-one__list list-unstyled">
+                                <li class="why-choose-one__list-single">
+                                    <div class="icon">
+                                        <i class="fa fa-check" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h3>Static Innovations</h3>
+                                        <p>Sed ut perspiciatis unde omnis iste natus error volupte accusantium doloremu
+                                            laudantium totam</p>
+                                    </div>
+                                </li>
+                                <li class="why-choose-one__list-single">
+                                    <div class="icon">
+                                        <i class="fa fa-check" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h3>Consulting & Advisory</h3>
+                                        <p>Sed ut perspiciatis unde omnis iste natus error volupte accusantium doloremu
+                                            laudantium totam</p>
+                                    </div>
+                                </li>
+                                <li class="why-choose-one__list-single">
+                                    <div class="icon">
+                                        <i class="fa fa-check" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h3>Turnaround Situations</h3>
+                                        <p>Sed ut perspiciatis unde omnis iste natus error volupte accusantium doloremu
+                                            laudantium totam</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 wow slideInRight" data-wow-delay="500ms" data-wow-duration="2500ms">
+                        <div class="why-choose-one__img">
+                            <img src="/assets/images/team/team-details-img2.jpg" alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Why Choose One End-->
+
+
+        <!--Features One Start-->
+        <section class="features-one features-one--features-five clearfix">
+            <div class="container">
+                <div class="row">
+                    <!--Start Single Features One -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <div class="features-one__single wow fadeInLeft animated animated" data-wow-delay="00ms"
+                            data-wow-duration="1500ms">
+                            <div class="features-one__single-left">
+                                <div class="features-one__single-left-icon">
+                                    <img src="/assets/images/icon/features-v1-icon1.png" alt="" />
+                                </div>
+                                <div class="features-one__single-left-text">
+                                    <h4><a href="#">Guide to Becoming a Digital<br>First Organization</a></h4>
+                                </div>
+                            </div>
+                            <div class="features-one__single-right">
+                                <div class="features-one__single-right-btn">
+                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Features One -->
+                    <!--Start Single Features One -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <div class="features-one__single wow fadeInRight animated animated" data-wow-delay="00ms"
+                            data-wow-duration="1500ms">
+                            <div class="features-one__single-left">
+                                <div class="features-one__single-left-icon">
+                                    <img src="/assets/images/icon/features-v1-icon2.png" alt="" />
+                                </div>
+                                <div class="features-one__single-left-text">
+                                    <h4><a href="#">We’re Committed to Creating<br>Change That Matters</a></h4>
+                                </div>
+                            </div>
+                            <div class="features-one__single-right">
+                                <div class="features-one__single-right-btn">
+                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Features One -->
+                </div>
+            </div>
+        </section>
+        <!--Features One End-->
+
+        <!--Start Footer One-->
+        @await Html.PartialAsync("_Footer")
+        <!--End Footer One-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div><!-- /.page-wrapper -->
+
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="/" aria-label="logo image"><img src="/assets/images/resources/logo-1.png" width="155"
+                        alt="" /></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="icon-phone-call"></i>
+                    <a href="mailto:needhelp@@packageName__.com">needhelp@@altura.com</a>
+                </li>
+                <li>
+                    <i class="icon-letter"></i>
+                    <a href="tel:666-888-0000">666 888 0000</a>
+                </li>
+            </ul><!-- /.mobile-nav__contact -->
+            <div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div><!-- /.mobile-nav__social -->
+            </div><!-- /.mobile-nav__top -->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <!-- /.search-popup__overlay -->
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label><!-- /.sr-only -->
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn2">
+                    <i class="icon-magnifiying-glass icon-search"></i>
+                </button>
+            </form>
+        </div>
+        <!-- /.search-popup__content -->
+    </div>
+    <!-- /.search-popup -->
+
+
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
+
+
+    <!-- template js -->
+    

@@ -23,3 +23,19 @@ dist/
 
 # Editor (uncomment to ignore local editor settings)
 # .vscode/
+
+# ---- .NET / Visual Studio ----
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# EF Core / local databases
+*.mdf
+*.ldf
+*.ndf
+
+# ASP.NET Core secrets are stored outside the repo via User Secrets.
+# Never commit real connection strings, passwords or API keys.

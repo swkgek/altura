@@ -1,0 +1,28 @@
+@page
+@attribute [Authorize]
+@{
+    Layout = null;
+    ViewData["Title"] = "Admin";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Altura &mdash; Administration</title>
+</head>
+<body style="font-family: system-ui, Segoe UI, sans-serif; margin:0; padding:2.5rem; background:#f7f7f9; color:#1a1a1a;">
+    <h1>Altura &mdash; Administration</h1>
+    <p>This is a <strong>secured</strong> placeholder for the Altura administration area.</p>
+    <p>
+        It establishes the foundation for future content management (services, news,
+        case studies, testimonials, team profiles, documents) and enquiry management,
+        protected by ASP.NET Core Identity.
+    </p>
+    <p>
+        <a href="/Identity/Account/Logout">Sign out</a>
+        &middot;
+        <a href="/">Back to website</a>
+    </p>
+</body>
+</html>

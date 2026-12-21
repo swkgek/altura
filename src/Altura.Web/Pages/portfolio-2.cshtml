@@ -1,0 +1,379 @@
+@page
+@{
+    ViewData["Title"] = "Portfolio Masonry | Altura Risk & Compliance";
+}
+
+
+    <div class="preloader">
+        <img class="preloader__image" width="60" src="/assets/images/loader.png" alt="" />
+    </div>
+
+    <!-- /.preloader -->
+    <div class="page-wrapper">
+
+        @await Html.PartialAsync("_Header")
+
+
+        <div class="stricky-header stricky-header--style4 stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div><!-- /.sticky-header__content -->
+        </div><!-- /.stricky-header -->
+
+        <!--Page Header Start-->
+        <section class="page-header clearfix"
+            style="background-image: url(/assets/images/backgrounds/page-header-bg.jpg);">
+            <div class="container">
+                <div class="page-header__inner clearfix">
+                    <h2 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">Portfolio
+                        Masonry</h2>
+                    <ul class="thm-breadcrumb list-unstyled wow slideInUp animated" data-wow-delay="0.3s"
+                        data-wow-duration="1500ms">
+                        <li><a href="/">Home</a></li>
+                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i></li>
+                        <li>Portfolio Masonry</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!--Page Header End-->
+
+
+
+
+
+
+
+
+
+        <!--Case Studies One Start-->
+        <section class="case-studies-one case-studies-one--portfolio-grid">
+            <div class="container">
+                <div class="section-title">
+                    <div class="section-title__tagline">
+                        <span class="left"></span>
+                        <h4>Case Studies</h4><span class="right"></span>
+                    </div>
+                    <h2 class="section-title__title">We’re Committed to Creating<br> Change That Matters</h2>
+                </div>
+                <div class="row">
+                    <!--Start case-studies-one Top-->
+                    <div class="case-studies-one--portfolio-grid__top">
+                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                            <div class="case-studies-one--portfolio-grid__menu-box">
+                                <ul
+                                    class="project-filter clearfix post-filter has-dynamic-filters-counter list-unstyled">
+                                    <li data-filter=".filter-item" class="active"><span class="filter-text">Show
+                                            All</span></li>
+                                    <li data-filter=".business"><span class="filter-text">Business</span></li>
+                                    <li data-filter=".finance"><span class="filter-text">Finance </span></li>
+                                    <li data-filter=".marketing"><span class="filter-text">Marketing</span></li>
+                                    <li data-filter=".banking"><span class="filter-text">Banking</span></li>
+                                    <li data-filter=".development"><span class="filter-text">Development</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End case-studies-one Top-->
+                </div>
+                <div class="row filter-layout masonary-layout">
+                    <!--Start Case Studies One Single-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 filter-item development finance">
+                        <div class="case-studies-one__single">
+                            <div class="case-studies-one__single-img">
+                                <img src="/assets/images/resources/case-studies-v1-img11.jpg" alt="" />
+                                <div class="overly-text">
+                                    <h3><a href="/portfolio-details">Marketing Planning</a></h3>
+                                    <p>Digital business consulting Agency</p>
+                                </div>
+                                <div class="overly-btn">
+                                    <a href="/portfolio-details"><i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Case Studies One Single-->
+
+                    <!--Start Case Studies One Single-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 filter-item business development banking">
+                        <div class="case-studies-one__single">
+                            <div class="case-studies-one__single-img">
+                                <img src="/assets/images/resources/case-studies-v1-img12.jpg" alt="" />
+                                <div class="overly-text">
+                                    <h3><a href="/portfolio-details"> Program Management</a></h3>
+                                    <p>Digital business consulting Agency</p>
+                                </div>
+                                <div class="overly-btn">
+                                    <a href="/portfolio-details"><i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Case Studies One Single-->
+
+                    <!--Start Case Studies One Single-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 filter-item marketing business finance">
+                        <div class="case-studies-one__single">
+                            <div class="case-studies-one__single-img">
+                                <img src="/assets/images/resources/case-studies-v1-img13.jpg" alt="" />
+                                <div class="overly-text">
+                                    <h3><a href="/portfolio-details">IT Management</a></h3>
+                                    <p>Digital business consulting Agency</p>
+                                </div>
+                                <div class="overly-btn">
+                                    <a href="/portfolio-details"><i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Case Studies One Single-->
+
+                    <!--Start Case Studies One Single-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 filter-item marketing business finance">
+                        <div class="case-studies-one__single">
+                            <div class="case-studies-one__single-img">
+                                <img src="/assets/images/resources/case-studies-v1-img16.jpg" alt="" />
+                                <div class="overly-text">
+                                    <h3><a href="/portfolio-details">IT Management</a></h3>
+                                    <p>Digital business consulting Agency</p>
+                                </div>
+                                <div class="overly-btn">
+                                    <a href="/portfolio-details"><i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Case Studies One Single-->
+                    <!--Start Case Studies One Single-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 filter-item marketing business finance">
+                        <div class="case-studies-one__single">
+                            <div class="case-studies-one__single-img">
+                                <img src="/assets/images/resources/case-studies-v1-img14.jpg" alt="" />
+                                <div class="overly-text">
+                                    <h3><a href="/portfolio-details">IT Management</a></h3>
+                                    <p>Digital business consulting Agency</p>
+                                </div>
+                                <div class="overly-btn">
+                                    <a href="/portfolio-details"><i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Case Studies One Single-->
+                    <!--Start Case Studies One Single-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 filter-item marketing business finance">
+                        <div class="case-studies-one__single">
+                            <div class="case-studies-one__single-img">
+                                <img src="/assets/images/resources/case-studies-v1-img15.jpg" alt="" />
+                                <div class="overly-text">
+                                    <h3><a href="/portfolio-details">IT Management</a></h3>
+                                    <p>Digital business consulting Agency</p>
+                                </div>
+                                <div class="overly-btn">
+                                    <a href="/portfolio-details"><i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Case Studies One Single-->
+                </div>
+            </div>
+        </section>
+        <!--Case Studies One End-->
+
+
+
+
+
+
+
+
+
+        <!--Partner One Start-->
+        <section class="partner-one partner-one--services">
+            <div class="container">
+                <div class="section-title text-center">
+                    <div class="section-title__tagline">
+                        <span class="left"></span>
+                        <h4>Trusted Partners</h4><span class="right"></span>
+                    </div>
+                    <h2 class="section-title__title">We’ve More Than 259+<br>Global Clients</h2>
+                </div>
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="partner-one__content">
+                            <ul class="partner-one__carousel owl-carousel owl-theme list-unstyled">
+                                <!--Start Single Partner One-->
+                                <li class="partner-one__single">
+                                    <div class="partner-one__img">
+                                        <a href="#"><img src="/assets/images/brand/partner-logo1.png" alt="" /></a>
+                                    </div>
+                                </li>
+                                <!--End Single Partner One-->
+                                <!--Start Single Partner One-->
+                                <li class="partner-one__single">
+                                    <div class="partner-one__img">
+                                        <a href="#"><img src="/assets/images/brand/partner-logo2.png" alt="" /></a>
+                                    </div>
+                                </li>
+                                <!--End Single Partner One-->
+                                <!--Start Single Partner One-->
+                                <li class="partner-one__single">
+                                    <div class="partner-one__img">
+                                        <a href="#"><img src="/assets/images/brand/partner-logo3.png" alt="" /></a>
+                                    </div>
+                                </li>
+                                <!--End Single Partner One-->
+                                <!--Start Single Partner One-->
+                                <li class="partner-one__single">
+                                    <div class="partner-one__img">
+                                        <a href="#"><img src="/assets/images/brand/partner-logo4.png" alt="" /></a>
+                                    </div>
+                                </li>
+                                <!--End Single Partner One-->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Partner One End-->
+
+        <!--Features One Start-->
+        <section class="features-one features-one--features-five clearfix">
+            <div class="container">
+                <div class="row">
+                    <!--Start Single Features One -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <div class="features-one__single wow fadeInLeft animated animated" data-wow-delay="00ms"
+                            data-wow-duration="1500ms">
+                            <div class="features-one__single-left">
+                                <div class="features-one__single-left-icon">
+                                    <img src="/assets/images/icon/features-v1-icon1.png" alt="" />
+                                </div>
+                                <div class="features-one__single-left-text">
+                                    <h4><a href="#">Guide to Becoming a Digital<br>First Organization</a></h4>
+                                </div>
+                            </div>
+                            <div class="features-one__single-right">
+                                <div class="features-one__single-right-btn">
+                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Features One -->
+                    <!--Start Single Features One -->
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                        <div class="features-one__single wow fadeInRight animated animated" data-wow-delay="00ms"
+                            data-wow-duration="1500ms">
+                            <div class="features-one__single-left">
+                                <div class="features-one__single-left-icon">
+                                    <img src="/assets/images/icon/features-v1-icon2.png" alt="" />
+                                </div>
+                                <div class="features-one__single-left-text">
+                                    <h4><a href="#">We’re Committed to Creating<br>Change That Matters</a></h4>
+                                </div>
+                            </div>
+                            <div class="features-one__single-right">
+                                <div class="features-one__single-right-btn">
+                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Features One -->
+                </div>
+            </div>
+        </section>
+        <!--Features One End-->
+
+        <!--Start Footer One-->
+        @await Html.PartialAsync("_Footer")
+        <!--End Footer One-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div><!-- /.page-wrapper -->
+
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="/" aria-label="logo image"><img src="/assets/images/resources/logo-1.png" width="155"
+                        alt="" /></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="icon-phone-call"></i>
+                    <a href="mailto:needhelp@@packageName__.com">needhelp@@altura.com</a>
+                </li>
+                <li>
+                    <i class="icon-letter"></i>
+                    <a href="tel:666-888-0000">666 888 0000</a>
+                </li>
+            </ul><!-- /.mobile-nav__contact -->
+            <div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div><!-- /.mobile-nav__social -->
+            </div><!-- /.mobile-nav__top -->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <!-- /.search-popup__overlay -->
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label><!-- /.sr-only -->
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn2">
+                    <i class="icon-magnifiying-glass icon-search"></i>
+                </button>
+            </form>
+        </div>
+        <!-- /.search-popup__content -->
+    </div>
+    <!-- /.search-popup -->
+
+
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
+
+
+    <!-- template js -->
+    
