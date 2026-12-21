@@ -30,3 +30,9 @@ Use `npm run serve` if you want the server without auto-opening a browser tab.
 
 The site is fully static — no build step. Upload the contents of `altura-html-files/`
 to any static host (Netlify, Vercel, GitHub Pages, Amazon S3, nginx, etc.).
+
+## Dependencies & managing content
+
+See **[DEPENDENCIES.md](DEPENDENCIES.md)** for the full list of CSS/JS libraries, the
+external services the site talks to (Google Fonts, Google Maps, Mailchimp, the PHP
+contact form), what was trimmed in cleanup, and a "where do I edit what" guide.

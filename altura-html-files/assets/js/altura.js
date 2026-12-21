@@ -78,21 +78,9 @@
 
 
 
-  // Type Effect
-  if ($('.typed-effect').length) {
-    $('.typed-effect').each(function () {
-      var typedStrings = $(this).data('strings');
-      var typedTag = $(this).attr('id');
-      var typed = new Typed('#' + typedTag, {
-        typeSpeed: 100,
-        backSpeed: 100,
-        fadeOut: true,
-        loop: true,
-        strings: typedStrings.split(',')
-      });
-    });
-
-  }
+  // Type Effect (Typed.js) removed during cleanup: the Typed library was not
+  // loaded on any page, so this block was dead code. To re-enable, add a typing
+  // library and restore a `.typed-effect` initializer here.
 
 
   // Popular Causes Progress Bar
