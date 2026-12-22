@@ -40,8 +40,8 @@
 .banner-one__btn .thm-btn:hover,
 .about-one__btn .thm-btn:hover { color: var(--alt-blue-deep); }
 
-/* Company Achievement button keeps its white fill; hover changes black -> blue. */
-.thm-btn.company-chievement-btn::after { background: var(--alt-blue); }
+/* Counter CTA button hover (button base is blue on the yellow box) -> darken to navy. */
+.thm-btn.company-chievement-btn::after { background: var(--alt-blue-deep); }
 
 /* Optional yellow CTA variant (add class "thm-btn--accent" in markup if wanted) */
 .thm-btn--accent { background-color: var(--alt-yellow); color: var(--alt-blue-deep); }
@@ -136,4 +136,451 @@ a:hover { color: var(--alt-yellow-dark); }
 .main-header--one .logo-box1 img {
     width: auto;
     height: 60px;   /* Nav.svg only has a viewBox (no intrinsic size) — set an explicit height */
+    image-rendering: auto;   /* undo the template's crisp-edges/nearest-neighbor that makes the logo look jagged */
+}
+
+/* --- Tablet + phone (<= 991px): compact hero, drop the desktop-only photo box --- */
+@media (max-width: 991px) {
+    /* The banner photo box is sized for desktop, so hide it below 992px (clean text
+       hero) and let the banner size to its content rather than the template's tall
+       min-height (which otherwise leaves a big empty band). */
+    .banner-one {
+        min-height: auto;
+        padding-top: 50px;
+        padding-bottom: 60px;
+    }
+    .banner-one__banner-img { display: none; }
+}
+
+/* --- Phones (<= 767px): smaller hero title, tighter logo + section spacing -------
+   Trim the template's large section paddings (some 120px, footer 200px) so
+   scrolling feels premium rather than empty, while keeping a comfortable gap. */
+@media (max-width: 767px) {
+    .banner-one__content .section-title h2 { font-size: 36px; }
+    .main-header--one .logo-box1 { padding-left: 20px; }
+
+    .about-one:not(.about-one--about) { padding-top: 50px; padding-bottom: 50px; }
+    .feauters-two { padding-top: 50px; }
+    .counter-one:not(.counter-one--counter-three) {
+        margin-top: 0;
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+    .team-one--home { padding-top: 50px; padding-bottom: 50px; }
+    .blog-one { padding-top: 50px; padding-bottom: 50px; }
+    .faq-one { padding-top: 50px; padding-bottom: 50px; }
+    .footer-one__top { padding-top: 55px; padding-bottom: 40px; }
+}
+
+/* --- Global responsive images ---------------------------------------
+   Any image fits its container and keeps its aspect ratio by default.
+   Images with their own explicit sizing (logo, icons, etc.) override this
+   via higher specificity, so this only affects "naked" images. */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Home banner photo: confine it to a trimmed box on the right ----------------
+   The template positioned a cut-out PNG absolutely top-right; a full rectangular
+   photo sprawled across the text. Keep the text in front, pin the photo to the
+   right as a fixed-size box, and use object-fit: cover so it's cropped cleanly
+   instead of overflowing. (Hidden on phones by the template's own rule.) */
+.banner-one__content { position: relative; z-index: 2; }
+.banner-one__banner-img {
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: auto;
+    width: 44%;
+    max-width: 560px;
+    height: 480px;
+}
+.banner-one__banner-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* crop/trim the photo to fill the box, no distortion */
+    border-radius: 14px;
+    opacity: 0.9;        /* slight softening (set to 1 for fully crisp) */
+}
+
+/* --- Home "About" images: responsive + proportional to the text -----------------
+   The template fixes .about-one__left-img to 373px and lets images keep their
+   natural (tall) aspect. Give both a controlled height with object-fit: cover so
+   they're cropped cleanly and stay responsive. Scoped to the home section so the
+   About page (.about-one--about) keeps its own layout. */
+.about-one:not(.about-one--about) .about-one__left-img {
+    width: 100%;
+}
+.about-one:not(.about-one--about) .about-one__left-img img {
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.about-one:not(.about-one--about) .about-one__left-bottom {
+    display: block;
+    margin-top: 24px;
+}
+.about-one:not(.about-one--about) .about-one__video-gallery img {
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+/* Remove the dark box that used to sit behind the (now removed) video play button. */
+.about-one:not(.about-one--about) .about-one__video-gallery::before {
+    display: none;
+}
+/* Desktop only (>=992px): offset the bottom image to the right and overlap the top
+   one for a layered look. On tablet/phone the images stay a full-width stack (above). */
+@media (min-width: 992px) {
+    .about-one:not(.about-one--about) .about-one__left-img { width: 72%; }
+    .about-one:not(.about-one--about) .about-one__left-img img { height: 300px; }
+    .about-one:not(.about-one--about) .about-one__left-bottom {
+        position: relative;
+        z-index: 2;
+        width: 62%;
+        margin-left: auto;   /* indent / offset to the right */
+        margin-top: -80px;   /* overlap up onto the top image */
+    }
+    .about-one:not(.about-one--about) .about-one__video-gallery img { height: 240px; }
+}
+
+/* --- Lead consultant name + image/text gap (home "Our Consultants") ------------- */
+
+/* Consultant name in the alt brand colour (blue) so it stands out from the role. */
+.altura-consultant-name {
+    color: var(--alt-blue);
+    font-weight: 700;
+    font-size: 18px;
+    margin: 2px 0;
+}
+
+/* Open the image↔text gap to match other sections (About offsets its text with a
+   left margin; this reused text block had none). Side-by-side columns only. */
+@media (min-width: 992px) {
+    .team-one--home .about-one__right-inner { margin-left: 50px; }
+}
+
+/* =====================================================================
+   MOBILE POLISH — premium, consistent, clean
+   ===================================================================== */
+
+/* --- Off-canvas mobile menu: premium brand-navy panel, above the sticky header ---
+   Was z-index 999 (under the header's 1000), so the header logo/hamburger overlapped
+   the open menu. Raise it above; re-theme from neutral grey to brand navy + yellow
+   accents; the duplicate in-panel logo is removed in the markup. */
+.mobile-nav__wrapper { z-index: 1100; }
+.mobile-nav__content {
+    width: 86%;
+    max-width: 340px;
+    background-color: var(--alt-blue-deep);
+    padding-top: 72px;
+}
+.mobile-nav__close {
+    top: 20px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 16px;
+    transition: all 300ms ease;
+}
+.mobile-nav__close:hover { background: var(--alt-yellow); color: var(--alt-blue-deep); }
+.mobile-nav__content .main-menu__list li a { font-size: 16px; height: 54px; letter-spacing: 0.01em; }
+.mobile-nav__content .main-menu__list li a:hover,
+.mobile-nav__content .main-menu__list li a.expanded { color: var(--alt-yellow); }
+.mobile-nav__content .main-menu__list li a button { background-color: var(--alt-blue); border-radius: 6px; }
+.mobile-nav__content .main-menu__list li a button.expanded { background-color: var(--alt-yellow); color: var(--alt-blue-deep); }
+.mobile-nav__contact li > i { background-color: var(--alt-blue); }
+/* Mobile menu LinkedIn row: brand LinkedIn badge + "LinkedIn" label, sitting in the
+   contact list so it matches the email / location rows. SVG from svgrepo.com
+   (https://www.svgrepo.com/svg/157006/linkedin/), SVG Repo License. Scoped to a
+   dedicated class — the bare ".icon" selector is reused across the template. */
+.mobile-nav__contact li > .mobile-nav__linkedin-badge {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    margin-right: 10px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20height%3D%22800px%22%20width%3D%22800px%22%20version%3D%221.1%22%20id%3D%22Layer_1%22%20viewBox%3D%220%200%20382%20382%22%20xml%3Aspace%3D%22preserve%22%3E%0A%3Cpath%20style%3D%22fill%3A%230077B7%3B%22%20d%3D%22M347.445%2C0H34.555C15.471%2C0%2C0%2C15.471%2C0%2C34.555v312.889C0%2C366.529%2C15.471%2C382%2C34.555%2C382h312.889%20%20C366.529%2C382%2C382%2C366.529%2C382%2C347.444V34.555C382%2C15.471%2C366.529%2C0%2C347.445%2C0z%20M118.207%2C329.844c0%2C5.554-4.502%2C10.056-10.056%2C10.056%20%20H65.345c-5.554%2C0-10.056-4.502-10.056-10.056V150.403c0-5.554%2C4.502-10.056%2C10.056-10.056h42.806%20%20c5.554%2C0%2C10.056%2C4.502%2C10.056%2C10.056V329.844z%20M86.748%2C123.432c-22.459%2C0-40.666-18.207-40.666-40.666S64.289%2C42.1%2C86.748%2C42.1%20%20s40.666%2C18.207%2C40.666%2C40.666S109.208%2C123.432%2C86.748%2C123.432z%20M341.91%2C330.654c0%2C5.106-4.14%2C9.246-9.246%2C9.246H286.73%20%20c-5.106%2C0-9.246-4.14-9.246-9.246v-84.168c0-12.556%2C3.683-55.021-32.813-55.021c-28.309%2C0-34.051%2C29.066-35.204%2C42.11v97.079%20%20c0%2C5.106-4.139%2C9.246-9.246%2C9.246h-44.426c-5.106%2C0-9.246-4.14-9.246-9.246V149.593c0-5.106%2C4.14-9.246%2C9.246-9.246h44.426%20%20c5.106%2C0%2C9.246%2C4.14%2C9.246%2C9.246v15.655c10.497-15.753%2C26.097-27.912%2C59.312-27.912c73.552%2C0%2C73.131%2C68.716%2C73.131%2C106.472%20%20L341.91%2C330.654L341.91%2C330.654z%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+/* --- Footer brand logo (the Altura SVG has no intrinsic size, so set a height) --- */
+.footer-widget__about-logo img { width: auto; height: 54px; }
+
+/* --- Phones (<= 767px): consistent left alignment + a tidy feature grid --- */
+@media (max-width: 767px) {
+    /* Consistent alignment — left-align the hero and any centred section titles. */
+    .banner-one__content,
+    .section-title.text-center { text-align: left; }
+    .banner-one__content .section-title__tagline,
+    .section-title.text-center .section-title__tagline { justify-content: flex-start; }
+
+    /* "How We Can Help": a 2-up grid with cropped images instead of eight tall
+       full-width cards — shorter scroll, cleaner. */
+    .feauters-two__content-box .row > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .feauters-two__single { margin-bottom: 16px; }
+    .feauters-two__single .img-holder .inner img { height: 130px; object-fit: cover; }
+    .feauters-two__single .title-holder h3 { font-size: 15px; line-height: 21px; }
+}
+
+/* --- Phones: hide decorative floating shapes + control portrait images (premium) --- */
+@media (max-width: 767px) {
+    /* Floating decorative shapes clutter small screens — hide them. */
+    .feauters-two__content-box .shape1,
+    .feauters-two__content-box .shape2,
+    .blog-one .shape1,
+    .about-one .shape1 { display: none; }
+
+    /* Consultant photo: a controlled, cropped height instead of a giant portrait. */
+    .team-one--home .team-one__single-img img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+}
+
+/* =====================================================================
+   MOBILE FIXES v2 — consistent LEFT alignment, balanced About images, clean footer
+   ===================================================================== */
+
+/* Left-align everything the template/Bootstrap centre on phones. !important is
+   required to beat Bootstrap's .text-center (blog heading) and the template's
+   own mobile centering of .about-one__right-* (used by the About AND the
+   Consultant text blocks). */
+@media (max-width: 767px) {
+    .banner-one__content,
+    .banner-one__content .section-title,
+    .about-one__right,
+    .about-one__right .section-title,
+    .about-one__right-inner,
+    .about-one__right-tagline,
+    .about-one__right-text,
+    .about-one__btn,
+    .blog-one .section-title,
+    .blog-one .section-title.text-center {
+        text-align: left !important;
+    }
+    .banner-one__content .section-title__tagline,
+    .about-one__right .section-title__tagline,
+    .blog-one .section-title__tagline { justify-content: flex-start !important; }
+}
+
+/* About images: one clean, equal, full-width stack on tablet & phone — no offset,
+   no narrow second image. */
+@media (max-width: 991px) {
+    .about-one:not(.about-one--about) .about-one__left-img,
+    .about-one:not(.about-one--about) .about-one__left-bottom,
+    .about-one:not(.about-one--about) .about-one__video-gallery {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+    }
+    .about-one:not(.about-one--about) .about-one__left-bottom { margin-top: 20px; }
+    .about-one:not(.about-one--about) .about-one__left-img img,
+    .about-one:not(.about-one--about) .about-one__video-gallery img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+}
+
+/* Footer on phones: drop the busy dot pattern and add breathing room. */
+@media (max-width: 767px) {
+    .footer-one__bg { display: none; }
+    .footer-widget__column { margin-bottom: 12px; }
+    .footer-widget__about { margin-top: 14px; }
+}
+
+/* --- Counter CTA box: brand yellow panel + contrasting navy heading / blue button ---
+   The template box used a 70% orange overlay over a (placeholder) image, so the
+   "279x231" placeholder showed through. Use a SOLID brand-yellow overlay (which also
+   hides the image), a navy heading and a blue button for strong contrast on yellow. */
+.counter-one__company-chievement-img::before {
+    background: var(--alt-yellow);
+    opacity: 1;
+}
+.counter-one__company-chievement-img .overly-content h2 { color: var(--alt-blue-deep); }
+.counter-one__company-chievement-img .overly-content .button .company-chievement-btn {
+    background: var(--alt-blue);
+    color: #fff;
+}
+.counter-one__company-chievement-img .overly-content .button .company-chievement-btn:hover { color: #fff; }
+
+/* --- Counter band: premium word sizing + flush yellow CTA panel -----------------
+   The three items were changed from numbers to words but kept the template's 52px
+   NUMBER style (far too big for words) — scale to a premium heading size. And make
+   the yellow CTA panel fill the band's full height with 12px right corners (it was a
+   fixed 235px box with 8px corners, leaving a blue frame around it). */
+.counter-one:not(.counter-one--counter-three) .counter-one__single-text {
+    font-size: 30px;
+    line-height: 1.25;
+}
+.counter-one:not(.counter-one--counter-three) .counter-one__title h6 {
+    font-size: 16px;
+    line-height: 26px;
+}
+.counter-one__company-chievement-box { height: 100%; }
+.counter-one__company-chievement-img {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* --- Counter blue area: evenly space the 3 items + larger yellow heading --------
+   Drop the 80px left offset and centre each item within its equal column so the
+   three are balanced across the blue area. */
+.counter-one:not(.counter-one--counter-three) .counter-one__wrapper { padding-left: 0; }
+/* Stack the icon ABOVE the text, centred, and evenly space the three items. */
+.counter-one:not(.counter-one--counter-three) .counter-one__single {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+.counter-one:not(.counter-one--counter-three) .counter-one__outer {
+    top: 0;
+    padding-left: 0;
+    margin-top: 14px;
+}
+
+/* Yellow CTA heading — larger now it's just "Let's Talk". */
+.counter-one__company-chievement-img .overly-content h2 { font-size: 32px; line-height: 40px; }
+
+/* --- Article / blog detail pages (clean, readable, mobile-ready) ----------------- */
+.altura-article { padding: 90px 0; }
+.altura-article__title {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--thm-black);
+    margin-bottom: 18px;
+}
+.altura-article__lead {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #44474d;
+    margin-bottom: 26px;
+}
+.altura-article h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--thm-black);
+    margin: 30px 0 10px;
+}
+.altura-article p { line-height: 1.8; margin-bottom: 14px; }
+.altura-article__cta {
+    margin-top: 44px;
+    background: var(--alt-blue-deep);
+    border-radius: 14px;
+    padding: 38px 42px;
+}
+.altura-article__cta h3 { color: #fff; margin: 0 0 10px; }
+.altura-article__cta p { color: rgba(255, 255, 255, 0.85); margin-bottom: 22px; }
+
+@media (max-width: 767px) {
+    .altura-article { padding: 50px 0; }
+    .altura-article__title { font-size: 27px; }
+    .altura-article__lead { font-size: 17px; }
+    .altura-article h3 { font-size: 20px; }
+    .altura-article__cta { padding: 28px 22px; }
+}
+
+/* --- Home "Sectors We Work Across" grid -----------------------------------------
+   Reuses the template's case-studies card (image + dark gradient + title/subtitle
+   bottom-left + arrow top-right, blue hover). Scoped to .blog-one so the portfolio
+   page's own grid is untouched. Force a uniform image height so the differently
+   sized sector photos line up into a clean, premium grid, and add row spacing. */
+.blog-one .case-studies-one__single { margin-bottom: 30px; }
+.blog-one .case-studies-one__single-img { border-radius: 10px; }
+/* Cap the overlay text box (template leaves it unbounded, so long sector names
+   like "Office & professional services" run off the card instead of wrapping). */
+.blog-one .case-studies-one__single-img .overly-text { right: 40px; }
+.blog-one .case-studies-one__single-img img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+@media (max-width: 767px) {
+    .blog-one .case-studies-one__single-img img { height: 240px; }
+    .blog-one .case-studies-one__single { margin-bottom: 20px; }
+}
+
+/* --- About page: tighten the mobile spacing above the copy ----------------------
+   The About section no longer has a left image column (it's a single full-width text
+   block now), but the template still adds .about-one__right { margin-top: 60px } on
+   stacked breakpoints to seat the text below that (now-absent) image, and the section
+   keeps its 80px/120px desktop padding. Together that left a big empty band above
+   "About Altura" on phones. Drop the dead top margin and trim the padding to match the
+   home page's about section on mobile. Scoped to .about-one--about (the About page). */
+/* Desktop: flush-left the copy. The template indents .about-one__right by 85px for its
+   old two-column layout (text beside the image), but there's no left column now. */
+.about-one--about .about-one__right { margin-left: 0; }
+@media (max-width: 1199px) {
+    .about-one--about .about-one__right { margin-top: 0; }
+}
+@media (max-width: 767px) {
+    .about-one--about { padding-top: 50px; padding-bottom: 50px; }
+}
+
+/* --- Services page: accordion intro, checklist + closing CTA --------------------
+   The services now use the FAQ accordion (.faq-one .accrodion-*). These styles add
+   the intro line, a two-column tick list inside each panel (one column on phones),
+   and a navy closing CTA. Scoped so the FAQ page itself is unaffected. */
+.altura-services-intro {
+    max-width: 760px;
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #44474d;
+}
+.faq-one .altura-service-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 8px;
+    margin: 16px 0 0;
+}
+.faq-one .altura-service-list li {
+    position: relative;
+    padding-left: 26px;
+    line-height: 1.6;
+    color: #44474d;
+}
+.faq-one .altura-service-list li i {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--alt-blue);
+    font-size: 14px;
+}
+.altura-cta {
+    margin-top: 50px;
+    background: var(--alt-blue);
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+}
+.altura-cta h2 { color: #fff; font-size: 30px; line-height: 1.25; margin: 0 0 14px; }
+.altura-cta p { color: rgba(255, 255, 255, 0.85); max-width: 760px; margin: 0 auto 10px; line-height: 1.7; }
+/* Button on the blue banner: white at rest (blue text), yellow fill on hover (navy text). */
+.altura-cta .thm-btn { margin-top: 22px; background-color: #fff; color: var(--alt-blue); }
+.altura-cta .thm-btn::after { background: var(--alt-yellow); }
+.altura-cta .thm-btn:hover { color: var(--alt-blue-deep); }
+
+@media (max-width: 767px) {
+    .altura-services-intro { font-size: 16px; }
+    .faq-one .altura-service-list { grid-template-columns: 1fr; row-gap: 6px; }
+    .altura-cta { padding: 32px 22px; }
+    .altura-cta h2 { font-size: 23px; }
 }
