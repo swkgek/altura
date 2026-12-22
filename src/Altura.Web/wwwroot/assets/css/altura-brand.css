@@ -75,7 +75,7 @@ a:hover { color: var(--alt-yellow-dark); }
    the "How We Can Help" section's .feauters-two__bg). */
 .team-one__bg {
     position: absolute;
-    top: 0;
+    top: 80px;   /* start the pattern lower so there's a clean white gap under the counter band */
     left: 0;
     bottom: 0;
     right: 0;
@@ -111,3 +111,23 @@ a:hover { color: var(--alt-yellow-dark); }
 /* Footer bottom bar: now sits outside the container so the grey band spans
    the full width; drop the rounded corners it had as a boxed element. */
 .footer-one__bottom { border-radius: 0; }
+
+/* --- Separate the home counter (blue/orange) band from the patterned sections --- */
+
+/* Remove the grey divider line at the top of the home "Our Consultants" section
+   (the About page keeps its own .team-one border). */
+.team-one--home { border-top: 0; }
+
+/* Sit the home counter band on clean white with space above and below the box,
+   so it reads as separate from the patterns above (How We Can Help) and below
+   (Our Consultants). Scoped so the About page's .counter-one--counter-three
+   (jarallax background image) is left untouched. */
+.counter-one:not(.counter-one--counter-three) {
+    background: #ffffff;
+    padding-top: 55px;
+    padding-bottom: 70px;
+}
+
+/* The counter used a big overlap into this section; trim the now-unneeded gap
+   so the white counter band meets the cards cleanly. (Home-only section.) */
+.feauters-two { padding-bottom: 120px; }
