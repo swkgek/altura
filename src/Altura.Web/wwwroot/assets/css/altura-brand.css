@@ -71,21 +71,8 @@ a:hover { color: var(--alt-yellow-dark); }
    Home refinements
    ===================================================================== */
 
-/* Faint background pattern behind "Our Consultants" (same treatment as
-   the "How We Can Help" section's .feauters-two__bg). */
-.team-one__bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background-attachment: scroll;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center top;
-    opacity: 0.05;
-    z-index: -1;
-}
+/* "Our Consultants" now uses the same subtle flat grey as the top of the page
+   (#fafafa) instead of a dot pattern — applied via .team-one--home below. */
 
 /* Consultant skills / qualifications list (icon bullets, responsive 2 columns). */
 .altura-skills { margin-top: 22px; }
@@ -117,7 +104,7 @@ a:hover { color: var(--alt-yellow-dark); }
 /* Remove the grey divider line AND the section's default top padding on the home
    "Our Consultants" section, so the only space above its heading is the counter
    band's (equal) bottom padding. The About page keeps its own border/padding. */
-.team-one--home { border-top: 0; padding-top: 0; }
+.team-one--home { border-top: 0; padding-top: 0; background: #fafafa; }
 
 /* Sit the home counter band on clean white with EQUAL white space above and below
    the box (so the gaps match) and no overlap into the section above. Scoped so the
