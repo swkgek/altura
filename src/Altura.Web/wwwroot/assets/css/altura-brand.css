@@ -101,10 +101,11 @@ a:hover { color: var(--alt-yellow-dark); }
 
 /* --- Separate the home counter (blue/orange) band from the patterned sections --- */
 
-/* Remove the grey divider line AND the section's default top padding on the home
-   "Our Consultants" section, so the only space above its heading is the counter
-   band's (equal) bottom padding. The About page keeps its own border/padding. */
-.team-one--home { border-top: 0; padding-top: 0; background: #fafafa; }
+/* Remove the grey divider line and give the home "Our Consultants" section EQUAL
+   top and bottom padding, so the heading isn't pinned to the top and the space
+   above the title matches the space below the content. The counter band above
+   keeps its own (separate) white padding. The About page keeps its border/padding. */
+.team-one--home { border-top: 0; padding-top: 90px; padding-bottom: 90px; background: #fafafa; }
 
 /* Sit the home counter band on clean white with EQUAL white space above and below
    the box (so the gaps match) and no overlap into the section above. Scoped so the
