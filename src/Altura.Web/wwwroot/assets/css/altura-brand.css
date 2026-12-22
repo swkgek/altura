@@ -121,3 +121,19 @@ a:hover { color: var(--alt-yellow-dark); }
    white instead of overlapping up into it), so the top gap is the counter's
    padding alone. (Home-only section.) */
 .feauters-two { padding-bottom: 0; }
+
+/* --- Header logo stands alone (removed the blue panel + pattern box behind it) ---
+   The template's .logo-box1 is a fixed 330x100 blue panel; the blue+yellow logo
+   was invisible on it. Make the box transparent, size the logo, and inset it a
+   little from the far-left edge. */
+.main-header--one .logo-box1 {
+    background: transparent;
+    width: auto;
+    height: auto;
+    justify-content: flex-start;
+    padding-left: 40px;   /* nudge the logo in from the far-left edge */
+}
+.main-header--one .logo-box1 img {
+    width: auto;
+    height: 60px;   /* Nav.svg only has a viewBox (no intrinsic size) — set an explicit height */
+}
