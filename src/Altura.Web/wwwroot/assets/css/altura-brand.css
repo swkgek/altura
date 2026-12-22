@@ -40,3 +40,12 @@
 /* Links */
 a { color: var(--alt-blue); }
 a:hover { color: var(--alt-yellow-dark); }
+
+/* Single sticky nav: keep the Home 1 header pinned and visible on scroll.
+   (The template's separate sticky-header clone has been removed, so only this nav shows.) */
+.main-header--one {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+}
