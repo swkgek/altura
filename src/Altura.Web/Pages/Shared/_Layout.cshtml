@@ -43,11 +43,11 @@
     <link rel="stylesheet" href="~/assets/vendors/bootstrap-select/css/bootstrap-select.min.css" />
     <link rel="stylesheet" href="~/assets/vendors/language-switcher/polyglot-language-switcher.css" />
 
-    <!-- template styles -->
-    <link rel="stylesheet" href="~/assets/css/altura.css" />
-    <link rel="stylesheet" href="~/assets/css/altura-responsive.css" />
+    <!-- template styles (asp-append-version busts the browser cache whenever the file changes) -->
+    <link rel="stylesheet" href="~/assets/css/altura.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/assets/css/altura-responsive.css" asp-append-version="true" />
     <!-- Altura brand recolour (loaded last so it wins) -->
-    <link rel="stylesheet" href="~/assets/css/altura-brand.css" />
+    <link rel="stylesheet" href="~/assets/css/altura-brand.css" asp-append-version="true" />
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -92,7 +92,7 @@
     <script src="~/assets/vendors/twentytwenty/jquery.event.move.js"></script>
     <script src="~/assets/vendors/progress-bar/knob.js"></script>
     <script src="~/assets/vendors/language-switcher/jquery.polyglot.language.switcher.js"></script>
-    <script src="~/assets/js/altura.js"></script>
+    <script src="~/assets/js/altura.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
