@@ -66,3 +66,48 @@ a:hover { color: var(--alt-yellow-dark); }
 .main-header-one__bottom {
     background: #fff !important;
 }
+
+/* =====================================================================
+   Home refinements
+   ===================================================================== */
+
+/* Faint background pattern behind "Our Consultants" (same treatment as
+   the "How We Can Help" section's .feauters-two__bg). */
+.team-one__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-attachment: scroll;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+    opacity: 0.05;
+    z-index: -1;
+}
+
+/* Consultant skills / qualifications list (icon bullets, responsive 2 columns). */
+.altura-skills { margin-top: 22px; }
+.altura-skills ul { margin: 0; }
+.altura-skills li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    font-family: var(--thm-font);
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--thm-gray);
+    margin-bottom: 12px;
+}
+.altura-skills li i {
+    color: var(--alt-blue);
+    font-size: 16px;
+    line-height: 26px;
+    margin-right: 10px;
+    flex: 0 0 auto;
+}
+
+/* Footer bottom bar: now sits outside the container so the grey band spans
+   the full width; drop the rounded corners it had as a boxed element. */
+.footer-one__bottom { border-radius: 0; }
