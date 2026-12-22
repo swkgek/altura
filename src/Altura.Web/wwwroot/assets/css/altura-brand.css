@@ -29,13 +29,24 @@
 .section-title__tagline .left,
 .section-title__tagline .right { background-color: var(--alt-yellow) !important; }
 
-/* Buttons: blue by default, yellow on hover */
+/* Buttons: blue at rest. The template slides a dark ::after overlay in on hover,
+   so to change the hover colour we recolour that overlay per button (not the base). */
 .thm-btn { background-color: var(--alt-blue); }
-.thm-btn:hover { background-color: var(--alt-yellow); color: var(--alt-blue-deep); }
+
+/* Primary CTAs — banner "Contact us" and about "Learn More":
+   hover fills yellow with blue text (the template default was a black fill). */
+.banner-one__btn .thm-btn::after,
+.about-one__btn .thm-btn::after { background: var(--alt-yellow); }
+.banner-one__btn .thm-btn:hover,
+.about-one__btn .thm-btn:hover { color: var(--alt-blue-deep); }
+
+/* Company Achievement button keeps its white fill; hover changes black -> blue. */
+.thm-btn.company-chievement-btn::after { background: var(--alt-blue); }
 
 /* Optional yellow CTA variant (add class "thm-btn--accent" in markup if wanted) */
 .thm-btn--accent { background-color: var(--alt-yellow); color: var(--alt-blue-deep); }
-.thm-btn--accent:hover { background-color: var(--alt-blue); color: #fff; }
+.thm-btn--accent::after { background: var(--alt-blue); }
+.thm-btn--accent:hover { color: #fff; }
 
 /* Links */
 a { color: var(--alt-blue); }
