@@ -75,7 +75,7 @@ a:hover { color: var(--alt-yellow-dark); }
    the "How We Can Help" section's .feauters-two__bg). */
 .team-one__bg {
     position: absolute;
-    top: 80px;   /* start the pattern lower so there's a clean white gap under the counter band */
+    top: 0;
     left: 0;
     bottom: 0;
     right: 0;
@@ -114,20 +114,22 @@ a:hover { color: var(--alt-yellow-dark); }
 
 /* --- Separate the home counter (blue/orange) band from the patterned sections --- */
 
-/* Remove the grey divider line at the top of the home "Our Consultants" section
-   (the About page keeps its own .team-one border). */
-.team-one--home { border-top: 0; }
+/* Remove the grey divider line AND the section's default top padding on the home
+   "Our Consultants" section, so the only space above its heading is the counter
+   band's (equal) bottom padding. The About page keeps its own border/padding. */
+.team-one--home { border-top: 0; padding-top: 0; }
 
-/* Sit the home counter band on clean white with space above and below the box,
-   so it reads as separate from the patterns above (How We Can Help) and below
-   (Our Consultants). Scoped so the About page's .counter-one--counter-three
-   (jarallax background image) is left untouched. */
+/* Sit the home counter band on clean white with EQUAL white space above and below
+   the box (so the gaps match) and no overlap into the section above. Scoped so the
+   About page's .counter-one--counter-three (jarallax background) is left untouched. */
 .counter-one:not(.counter-one--counter-three) {
+    margin-top: -40px;   /* absorb the feature cards' 40px bottom margin so the top gap == the bottom gap */
     background: #ffffff;
-    padding-top: 55px;
-    padding-bottom: 70px;
+    padding-top: 90px;
+    padding-bottom: 90px;
 }
 
-/* The counter used a big overlap into this section; trim the now-unneeded gap
-   so the white counter band meets the cards cleanly. (Home-only section.) */
-.feauters-two { padding-bottom: 120px; }
+/* "How We Can Help" now ends right at its cards (the counter sits below it on
+   white instead of overlapping up into it), so the top gap is the counter's
+   padding alone. (Home-only section.) */
+.feauters-two { padding-bottom: 0; }
