@@ -1,0 +1,169 @@
+name: Deploy to SmarterASP.NET (Production)
+
+# Manual-only for now. Deployment is further restricted to the main branch by the
+# "Restrict to main" guard step below (workflow_dispatch can be started from any branch
+# that contains this file, so the ref is validated explicitly).
+on:
+  workflow_dispatch:
+
+# Least privilege: the job only needs to read the repository to build it.
+permissions:
+  contents: read
+
+# Prevent overlapping deployments. A new run queues behind an in-flight one rather than
+# cancelling it (cancelling mid-MSDeploy could leave the site half-synced / app_offline.htm behind).
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, publish and deploy
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    # Optional but recommended: records the deployment and surfaces the live URL in the UI.
+    # If you later add required reviewers to this environment it becomes an approval gate.
+    environment:
+      name: production
+      url: https://alturarisk-001-site1.htempurl.com
+
+    defaults:
+      run:
+        shell: pwsh
+
+    env:
+      DOTNET_VERSION: '10.0.x'
+      PROJECT: 'src/Altura.Web/Altura.Web.csproj'
+      PUBLISH_DIR: ${{ github.workspace }}\publish
+      SITE_URL: 'https://alturarisk-001-site1.htempurl.com'
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+
+    steps:
+      - name: Restrict to main
+        run: |
+          if ($env:GITHUB_REF -ne 'refs/heads/main') {
+            Write-Error "Deployment is only allowed from main. Current ref: $env:GITHUB_REF"
+            exit 1
+          }
+          Write-Host "Ref OK: $env:GITHUB_REF"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore $env:PROJECT
+
+      - name: Build (Release)
+        run: dotnet build $env:PROJECT -c Release --no-restore
+
+      - name: Publish (Release)
+        run: dotnet publish $env:PROJECT -c Release --no-build -o $env:PUBLISH_DIR
+
+      - name: Verify Web Deploy availability
+        run: |
+          $candidates = @()
+          $reg = 'HKLM:\SOFTWARE\Microsoft\IIS Extensions\MSDeploy\3'
+          if (Test-Path $reg) {
+            $installPath = (Get-ItemProperty -Path $reg -ErrorAction SilentlyContinue).InstallPath
+            if ($installPath) { $candidates += (Join-Path $installPath 'msdeploy.exe') }
+          }
+          $candidates += 'C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe'
+          $candidates += 'C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe'
+          $msdeploy = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $msdeploy) {
+            Write-Error 'Web Deploy (msdeploy.exe) was not found on the runner.'
+            exit 1
+          }
+          $ver = (Get-Item $msdeploy).VersionInfo.ProductVersion
+          Write-Host "Found Web Deploy: $msdeploy (v$ver)"
+          "MSDEPLOY=$msdeploy" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Deploy with MSDeploy
+        env:
+          WEBDEPLOY_SERVER: ${{ secrets.WEBDEPLOY_SERVER }}
+          WEBDEPLOY_SITE: ${{ secrets.WEBDEPLOY_SITE }}
+          WEBDEPLOY_USERNAME: ${{ secrets.WEBDEPLOY_USERNAME }}
+          WEBDEPLOY_PASSWORD: ${{ secrets.WEBDEPLOY_PASSWORD }}
+        run: |
+          # Deterministic native-argument passing so the quoted setting values below reach
+          # msdeploy with their quotes intact. This is what makes special characters in the
+          # credentials safe (see the destination construction).
+          $PSNativeCommandArgumentPassing = 'Standard'
+
+          # Fail early if any secret is missing (generic message — no values printed).
+          foreach ($name in 'WEBDEPLOY_SERVER','WEBDEPLOY_SITE','WEBDEPLOY_USERNAME','WEBDEPLOY_PASSWORD') {
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
+              Write-Error "Required secret '$name' is not set."
+              exit 1
+            }
+          }
+
+          # Each value is wrapped in double quotes so spaces, commas and other special characters
+          # in the credentials are preserved (msdeploy treats an UNquoted comma as a setting
+          # separator). Values are read straight from environment variables, so PowerShell never
+          # re-parses them; all four are GitHub secrets (masked in logs); the destination string
+          # is never echoed. WEBDEPLOY_SERVER is the full Web Deploy handler URL
+          # (https://<host>:8172/msdeploy.axd?site=<site>) used as computerName, and WEBDEPLOY_SITE
+          # is the IIS application path used as contentPath.
+          $source = '-source:contentPath="' + $env:PUBLISH_DIR + '"'
+          $dest = '-dest:' +
+            'contentPath="'  + $env:WEBDEPLOY_SITE     + '",' +
+            'computerName="' + $env:WEBDEPLOY_SERVER   + '",' +
+            'userName="'     + $env:WEBDEPLOY_USERNAME + '",' +
+            'password="'     + $env:WEBDEPLOY_PASSWORD + '",' +
+            'authType="Basic"'
+
+          Write-Host 'Starting MSDeploy sync (credentials hidden)...'
+
+          # -enableRule:AppOffline      -> drop app_offline.htm during sync so the running app
+          #                                releases file locks, then remove it afterwards.
+          # -enableRule:DoNotDeleteRule -> never delete server files absent from the package.
+          # -skip App_Data              -> never overwrite OR delete server-side runtime data
+          #                                (a skip rule excludes the path from both directions).
+          # No -allowUntrusted          -> TLS certificate validation stays ON.
+          & $env:MSDEPLOY `
+            '-verb:sync' `
+            $source `
+            $dest `
+            '-enableRule:AppOffline' `
+            '-enableRule:DoNotDeleteRule' `
+            '-skip:objectName=dirPath,absolutePath=App_Data' `
+            '-retryAttempts:2' `
+            '-retryInterval:3000'
+
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "MSDeploy failed with exit code $LASTEXITCODE."
+            exit $LASTEXITCODE
+          }
+          Write-Host 'MSDeploy sync completed.'
+
+      - name: Post-deployment HTTPS smoke test
+        run: |
+          $url = $env:SITE_URL
+          $ok = $false
+          for ($i = 1; $i -le 6; $i++) {
+            try {
+              # TLS validation is left ON (no ServerCertificateValidationCallback override).
+              $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 30
+              Write-Host "Attempt ${i}: HTTP $($resp.StatusCode)"
+              if ($resp.StatusCode -eq 200 -and $resp.Content -match 'Altura') {
+                $ok = $true
+                break
+              }
+            } catch {
+              Write-Host "Attempt ${i} failed: $($_.Exception.Message)"
+            }
+            Start-Sleep -Seconds 10
+          }
+          if (-not $ok) {
+            Write-Error "Smoke test failed: $url did not return HTTP 200 with expected content."
+            exit 1
+          }
+          Write-Host "Smoke test passed: $url"
