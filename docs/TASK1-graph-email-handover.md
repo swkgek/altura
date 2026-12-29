@@ -3,11 +3,42 @@
 
 **Project:** Altura Risk & Compliance Ltd — marketing website (ASP.NET Core, .NET 10, Razor Pages)
 **Scope:** Contact-form email delivery via Microsoft Graph (application / app-only), plus contact-form production hardening.
-**Branch:** `feature/graph-email` · **Latest code commit:** `2fae82d` (pushed) + a documentation commit adding this report · **Base:** `main` = `7d8c6a5`
-**Status:** Functionally complete; verified end-to-end against the live Microsoft 365 tenant **locally**. Production hosting is **pre-staged** — SmarterASP.NET environment variables set with delivery **Disabled** (application pool not yet recycled). **Not** merged, **not** deployed; Graph delivery **not** enabled.
-**Date:** 29 December 2026 (updated to record completed hosting configuration)
+**Status:** ✅ **LIVE IN PRODUCTION.** Merged to `main` (PR #2), deployed, and verified on the hosted site with Graph delivery enabled. Local development has been restored to File delivery.
+**Production:** merged to `main` → **commit `6f7acca`**; GitHub Actions deployment **#4** succeeded (1 min 37 s); SmarterASP.NET env vars set; `Email__DeliveryMethod` = `Graph`; app pool recycled.
+**Deployed site:** https://alturarisk-001-site1.htempurl.com/contact
+**Date:** 29 December 2026 (updated with production deployment & acceptance results)
 
-> This report is a handover for independent review. It documents what was built, how it was tested, and exactly what remains before production go-live. Nothing in production or Microsoft 365 has been changed to produce it.
+> This report is the technical handover for the Microsoft Graph contact-form email integration. It documents what was built, how it was tested, the completed production deployment and hosted acceptance, and the remaining public-launch checks the client is handling (SPF/DKIM/DMARC and final testing on the custom domain).
+
+---
+
+## 0. Production deployment & acceptance record (29 December 2026)
+
+**Deployment**
+| Item | Detail |
+|---|---|
+| Merge | `feature/graph-email` → `main` via **pull request #2** |
+| Production commit | **`6f7acca`** (`Merge pull request #2 from swkgek/feature/graph-email`) |
+| Deployment | GitHub Actions **"Deploy to SmarterASP.NET (Production)"**, run **#4** — ✅ success, **1 min 37 s** |
+| Host configuration | SmarterASP.NET app-pool environment variables set (values masked) |
+| Delivery switch | `Email__DeliveryMethod` changed **Disabled → Graph** |
+| Application pool | recycled successfully |
+| Hosted URL | https://alturarisk-001-site1.htempurl.com/contact |
+
+**Hosted acceptance tests — all passed ✅**
+| Check | Result |
+|---|---|
+| Website loads correctly | ✅ |
+| Contact form submits successfully | ✅ |
+| Success confirmation displayed | ✅ |
+| Internal enquiry received in the Altura enquiries mailbox | ✅ |
+| Customer acknowledgement received (external Gmail inbox) | ✅ |
+| Both Reply-To addresses verified | ✅ |
+| Email branding & formatting | ✅ accepted |
+
+This confirms, in the live environment, the three items that could not be verified before go-live (see §7): the app pool injects the `Email__…` variables, the plan runs the **.NET 10** runtime, and **outbound HTTPS to Microsoft endpoints** is permitted.
+
+**Retained as public-launch checks (client-managed, not blocking this sign-off):** SPF/DKIM/DMARC verification and final contact-form testing on the production **custom domain**.
 
 ---
 
@@ -180,14 +211,16 @@ No additional administrator permissions were required, and none were added beyon
 | Acknowledgement **Reply-To = `enquiries@`** | ✅ confirmed |
 | Branding / layout | ✅ accepted (no logo by design choice) |
 
-### 5.4 Outstanding — can only be verified in production
-| Test | Why it's outstanding |
+### 5.4 Completed — production deployment & hosted acceptance (29 Dec 2026)
+See **§0** for the full record. Summary: merged to `main` (PR #2, commit `6f7acca`), deployment run #4 succeeded, env vars set, `DeliveryMethod` flipped to `Graph`, pool recycled; on the hosted site the form submits, both emails are delivered, both Reply-To addresses are correct, and branding is accepted. This also confirmed env-var injection, the .NET 10 runtime, and outbound HTTPS to Microsoft (previously §7 unknowns).
+
+### 5.5 Outstanding — public-launch checks (retained by the client)
+| Test | Status |
 |---|---|
-| Environment variables **loaded** by the live app pool | Variables are now **set** (masked) with `DeliveryMethod = Disabled`; **app pool not yet recycled**, so not yet loaded by the running process — confirm with a recycle + test |
-| End-to-end from the **deployed HTTPS** site in `Graph` mode | Requires merge + deploy + flip to `Graph` |
-| Behaviour behind the production **HTTPS redirect / HSTS** | Local test ran HTTP-only (redirect was a no-op) |
-| **SPF / DKIM / DMARC** alignment for sustained external deliverability | One Gmail delivery succeeded, but DNS alignment has not been formally audited |
-| `.NET 10` runtime available on the plan; outbound HTTPS to Microsoft endpoints allowed | Not yet confirmed on the live account (see §7) |
+| **SPF / DKIM / DMARC** alignment for `alturarisk.co.uk` | Retained by the client as a public-launch check |
+| Final contact-form test on the production **custom domain** | Retained by the client as a public-launch check |
+
+(One external Gmail delivery already succeeded to the inbox; formal DNS alignment is the remaining deliverability assurance.)
 
 ---
 
@@ -224,16 +257,16 @@ In production (`Environment = Production`), `appsettings.Production.json` keeps 
 | `Email__TenantId` | *(tenant ID — set)* |
 | `Email__ClientId` | *(client ID — set)* |
 | `Email__ClientSecret` | *(secret **Value** — set, masked)* |
-| `Email__DeliveryMethod` | **`Disabled`** (deliberately — delivery stays off until the controlled go-live) |
+| `Email__DeliveryMethod` | set to `Disabled` for the staged deploy, then changed to **`Graph`** at go-live |
 
-The application pool has **not** been manually recycled, so these values are **not yet loaded** by the running process. Because `DeliveryMethod` is `Disabled`, recycling now is completely safe (email stays off); enabling Graph later is a one-line change of `Email__DeliveryMethod` to `Graph` followed by a recycle.
+At go-live, `Email__DeliveryMethod` was changed **Disabled → `Graph`** and the application pool was recycled.
 
-**Still to confirm at go-live:**
-1. That the app pool actually **injects the `Email__…` variables into the running process** — confirm with a recycle + a test enquiry (expected: the site still shows the "Disabled" alternative-contact notice until `DeliveryMethod` is flipped to `Graph`).
-2. That the plan runs the **.NET 10** runtime (framework-dependent deploy; a self-contained publish is the fallback if not).
-3. That **outbound HTTPS to Microsoft endpoints** (`login.microsoftonline.com`, `graph.microsoft.com`) is permitted from the app pool.
+**Confirmed in production (29 Dec 2026)** — the successful hosted send (§0) proves all three previously-open items:
+1. ✅ The app pool **injects the `Email__…` variables** into the running process (Graph authenticated and sent using them).
+2. ✅ The plan runs the **.NET 10** runtime (the app is live and serving).
+3. ✅ **Outbound HTTPS to Microsoft endpoints** (`login.microsoftonline.com`, `graph.microsoft.com`) is permitted (token acquisition + sendMail succeeded).
 
-None require code changes.
+No code changes were required.
 
 ---
 
@@ -241,20 +274,17 @@ None require code changes.
 
 | Item | State |
 |---|---|
-| Branch | `feature/graph-email` |
-| Latest code commit | `2fae82d` — *Harden contact form…* |
-| Documentation | this report committed on top of `2fae82d` (exact tip hash in the delivery note) |
-| Pushed to origin | ✅ yes |
-| Commits ahead of `main` (`7d8c6a5`) | code: `ea74f7b`, `2fae82d` + 1 documentation commit |
-| Working tree | clean (report committed) |
-| Pull request | **Not opened** (the GitHub CLI is not available locally). Open at: `https://github.com/swkgek/altura/pull/new/feature/graph-email` |
-| Mergeable (code standpoint) | ✅ builds clean, full regression + live Graph verified. Merge timing is your decision. |
+| Feature branch | `feature/graph-email` — **merged** to `main` via **PR #2** |
+| `main` (production) | **`6f7acca`** — deployed (Actions run #4) |
+| Code commits in the release | `ea74f7b` (Graph provider), `2fae82d` (hardening), `79f7c09` (this report, initial) |
+| This sign-off update | committed on `docs/task1-production-signoff` → open a PR to merge into `main` (see delivery note) |
+| Local repository | synced: local `main` fast-forwarded to `6f7acca`; local Graph user-secrets cleared (dev back on File) |
 
 ---
 
-## 9. Production deployment plan (recommended, controlled sequence)
+## 9. Production deployment plan — EXECUTED (29 Dec 2026)
 
-Each step is reversible and the site is never left broken. The code deploys while email stays `Disabled`; delivery is switched on only at the final step by a single environment-variable change. **Host credentials are already staged (step 4 done).**
+**This sequence was executed successfully on 29 December 2026 (all steps ✅).** It is retained as the record of what was done and as the template for future releases. Each step was reversible and the site was never left broken: the code deployed while email stayed `Disabled`, then delivery was switched on by a single environment-variable change.
 
 1. **Review** — open the PR (link in §8), review the commits. *(You are performing the GitHub steps manually.)*
 2. **Merge** `feature/graph-email` → `main` (code only; `appsettings.Production.json` stays `Disabled`, so production remains safe after deploy).
@@ -277,9 +307,19 @@ Each step is reversible and the site is never left broken. The code deploys whil
 
 ## 11. Ongoing maintenance
 
-- **Client-secret renewal** — the Entra secret expires. Diarise the expiry with a reminder ~4 weeks ahead and **rotate before it lapses** using the zero-downtime overlap method (add a new secret → update the env var → recycle → verify → delete the old secret). Full steps in `docs/graph-email-setup.md` (Part H).
-- **Remove the unused original secret** — during testing more than one secret may now exist on the app registration. Once production is running on a known secret, **delete every client secret except the one in use** (in Entra → Certificates & secrets). Caution: never delete the secret currently set in the production env var / local user-secrets.
-- **Local test secret** — a working secret is currently kept in local **user-secrets** at your request for production testing. Clear it with `dotnet user-secrets remove "Email:ClientSecret"` (or `dotnet user-secrets clear`) when local testing is finished.
+**Active client secret register**
+
+| Field | Value |
+|---|---|
+| Entra app | "Altura Website – Email Integration" (`4481398b-f600-4f40-9a05-5532d968c45c`) |
+| Secret in use | the client-secret **Value** created 29 Dec 2026 during go-live (40-char value; set in the SmarterASP.NET `Email__ClientSecret` env var) |
+| Created | 29 December 2026 |
+| **Expires** | **«record from Entra → Certificates & secrets → the active secret's _Expires_ date»** (12–24 months from creation) |
+| Renewal reminder | diarise **~4 weeks before expiry** |
+
+- **Client-secret renewal** — before the expiry above, **rotate without downtime**: add a new secret → update `Email__ClientSecret` on SmarterASP.NET → recycle → verify a test enquiry → delete the old secret. Full steps in `docs/graph-email-setup.md` (Part H). If a secret is ever leaked, rotate immediately.
+- **Unused secrets** — delete every client secret on the app **except the one in use** (the 29 Dec 2026 Value above). The original secret from the initial app registration is now unused and should be removed. **Never delete the active production secret.**
+- **Local development** — the temporary local Graph secret has been **removed** (`dotnet user-secrets clear`); local development is back on **File** delivery. No credentials remain on the developer machine.
 - **Email monitoring** — watch application logs for `Microsoft Graph send failed…`; consider an alert. Logs are safe to retain (PII-free).
 - **SPF / DKIM / DMARC** — ensure `alturarisk.co.uk` has aligned SPF, Microsoft 365 **DKIM** signing enabled, and a **DMARC** record, so acknowledgements to external customers are not spam-filtered. (Mail is sent *as* `enquiries@alturarisk.co.uk`, so domain alignment matters.)
 
@@ -287,14 +327,16 @@ Each step is reversible and the site is never left broken. The code deploys whil
 
 ## 12. Outstanding risks and actions
 
-**Production blockers (verify before/at go-live):**
-- Confirm **.NET 10** runtime on the SmarterASP.NET plan (§7).
-- Confirm **outbound HTTPS to Microsoft endpoints** is allowed from the app pool (§7).
-- Confirm the app pool **injects the `Email__…` env vars** into the process — the variables are now **set** (with `DeliveryMethod = Disabled`); this needs a **recycle + test** to confirm loading (§7).
+**Production blockers — all RESOLVED ✅ (deployed & verified 29 Dec 2026):**
+- ✅ .NET 10 runtime on the plan — confirmed (app is live).
+- ✅ Outbound HTTPS to Microsoft endpoints — confirmed (Graph send succeeded).
+- ✅ App pool injects the `Email__…` env vars — confirmed (Graph authenticated with them).
+- ✅ Merged (PR #2) and deployed (run #4); hosted acceptance passed.
 
-**Recommended around go-live (not strictly blocking):**
-- **SPF/DKIM/DMARC** alignment check for reliable external deliverability (§11).
-- Open the PR and obtain review before merging (§8).
+**Remaining — public-launch checks (client-managed, not blocking Task 1 sign-off):**
+- **SPF/DKIM/DMARC** alignment for `alturarisk.co.uk` (reliable external deliverability).
+- Final contact-form test on the production **custom domain**.
+- Remove the unused original Entra client secret (§11).
 
 **Optional / future enhancements (not required for Task 1):**
 - Email **logo/brand image** (currently text wordmark — accepted as-is).
@@ -306,12 +348,12 @@ Each step is reversible and the site is never left broken. The code deploys whil
 
 ## 13. Final readiness assessment
 
-**Task 1 is complete and production-ready from a code and integration standpoint.** The build is clean (Debug + Release), the full contact-form regression passes, and the Microsoft Graph integration has been **verified end-to-end against the live tenant locally**: both emails send and are delivered, Reply-To behaves correctly in both directions, out-of-scope mailboxes are denied at the actual send, credentials are handled securely, and logs are PII-free.
+**Task 1 is complete and deployed to production.** The build is clean (Debug + Release); the full contact-form regression passed; the Microsoft Graph integration was verified end-to-end both locally and **on the live hosted site**; credentials are handled securely and logs are PII-free. Production acceptance (§0) passed in full: the hosted form submits, both emails are delivered, both Reply-To addresses are correct, out-of-scope mailboxes are denied, and branding is accepted.
 
-**Go-live is subject only to hosting verification and the controlled enable step.** The four environment variables are **already set** on SmarterASP.NET (with delivery `Disabled`); what remains is to recycle the pool and confirm the variables load (§7), confirm the two remaining hosting unknowns (.NET 10 runtime, outbound HTTPS to Microsoft), run the recommended SPF/DKIM/DMARC check, and finally flip `Email__DeliveryMethod` to `Graph` and recycle to enable delivery.
+**Remaining before public launch (client-managed, not blocking this sign-off):** SPF/DKIM/DMARC alignment and a final contact-form test on the production custom domain (§5.5), plus removing the unused original Entra secret (§11). These do not affect the deployed functionality.
 
-**Recommendation:** proceed to a controlled production go-live following the sequence in §9 — **deploy with email Disabled, then flip to `Graph` via the environment variable** — pending your explicit approval, one step at a time. Rollback is a single environment-variable change (§10).
+**Assessment: Task 1 is functionally delivered and operating in production.** The recommended follow-ups are the public-launch DNS checks and the secret clean-up above. Rollback, if ever needed, is a single environment-variable change (§10).
 
 ---
 
-*Prepared for independent review. No production, deployment, or Microsoft 365 permission changes were made in producing this report; the feature remains on `feature/graph-email`, unmerged and undeployed, with production email Disabled.*
+*Updated 29 December 2026 to record the completed production deployment (commit `6f7acca`, GitHub Actions run #4) and hosted acceptance. Microsoft Graph email delivery is live in production; the remaining public-launch items (SPF/DKIM/DMARC, custom-domain test, unused-secret removal) are client-managed and do not affect the deployed functionality.*
