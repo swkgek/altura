@@ -1,5 +1,6 @@
 using Altura.Web.Data;
 using Altura.Web.Models;
+using Altura.Web.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,6 +29,29 @@ builder.Services
 
 builder.Services.AddRazorPages();
 
+// Contact-form email. Delivery is swappable via Email:DeliveryMethod ("File" | "Smtp" | "Disabled")
+// so a production provider (SMTP relay or Microsoft Graph) can be integrated later WITHOUT changing
+// the form. Any SMTP password comes from user-secrets / environment variables — never committed.
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection(EmailSettings.SectionName));
+
+var emailDelivery = builder.Configuration.GetValue<string>($"{EmailSettings.SectionName}:DeliveryMethod");
+if (string.Equals(emailDelivery, "Smtp", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddTransient<IMailDelivery, SmtpMailDelivery>();
+}
+else if (string.Equals(emailDelivery, "File", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddTransient<IMailDelivery, FileMailDelivery>();
+}
+else
+{
+    // "Disabled" / unset: send nothing. The contact page detects this via
+    // EmailSettings.IsDeliveryEnabled and shows an alternative contact method.
+    builder.Services.AddTransient<IMailDelivery, NullMailDelivery>();
+}
+
+builder.Services.AddTransient<IEnquiryMailer, EnquiryMailer>();
+
 var app = builder.Build();
 
 // ---------------------------------------------------------------------------
@@ -45,12 +69,9 @@ else
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
-
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapRazorPages();
 
 app.Run();

@@ -36,9 +36,11 @@
 /* Primary CTAs — banner "Contact us" and about "Learn More":
    hover fills yellow with blue text (the template default was a black fill). */
 .banner-one__btn .thm-btn::after,
-.about-one__btn .thm-btn::after { background: var(--alt-yellow); }
+.about-one__btn .thm-btn::after,
+.contact-page__btn .thm-btn::after { background: var(--alt-yellow); }
 .banner-one__btn .thm-btn:hover,
-.about-one__btn .thm-btn:hover { color: var(--alt-blue-deep); }
+.about-one__btn .thm-btn:hover,
+.contact-page__btn .thm-btn:hover { color: var(--alt-blue-deep); }
 
 /* Counter CTA button hover (button base is blue on the yellow box) -> darken to navy. */
 .thm-btn.company-chievement-btn::after { background: var(--alt-blue-deep); }
@@ -583,4 +585,173 @@ img {
     .faq-one .altura-service-list { grid-template-columns: 1fr; row-gap: 6px; }
     .altura-cta { padding: 32px 22px; }
     .altura-cta h2 { font-size: 23px; }
+}
+
+/* --- Closing CTA tagline (small heading above the CTA h2, used on the FAQ CTA) --- */
+.altura-cta__tagline {
+    display: block;
+    color: var(--alt-yellow);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+/* =====================================================================
+   Contact page
+   ===================================================================== */
+
+/* Info-card icon circles: the template used teal + two reds. Recolour to brand blue. */
+.contact-box__single-icon,
+.contact-box__single.style2 .contact-box__single-icon,
+.contact-box__single.style3 .contact-box__single-icon {
+    background: var(--alt-blue);
+    box-shadow: 0 10px 30px 0 rgba(11, 84, 206, 0.35);
+}
+.contact-box__single-text h2 a:hover,
+.contact-box__single.style2 .contact-box__single-text h2 a:hover,
+.contact-box__single.style3 .contact-box__single-text h2 a:hover,
+.contact-box__single.style2 .contact-box__single-text p a:hover,
+.contact-box__single.style3 .contact-box__single-text p a:hover {
+    color: var(--alt-blue);
+}
+
+/* The map moved to the About page, so the three cards now sit between the header and
+   the (grey) form. Balance the top/bottom padding (cards carry a 30px bottom margin). */
+.contact-box { padding-top: 80px; padding-bottom: 55px; }
+
+/* Contact form: no grey panel; drop the template's oversized 120px/-100px card
+   spacing and tighten the gaps between the fields. */
+.contact-page { padding-top: 0; padding-bottom: 80px; }
+.contact-page__inner { margin-top: 0; padding-top: 20px; padding-bottom: 10px; }
+.contact-page .contact-page__inner form input[type="text"],
+.contact-page .contact-page__inner form input[type="email"] { margin-bottom: 18px; }
+.contact-page .contact-page__inner form textarea { margin-bottom: 16px; }
+/* Match the side-by-side column gap to the 18px row gap (Bootstrap's default gutter
+   is 30px). 9px padding each side = 18px between columns; the row's negative margin
+   is adjusted so the outer edges still line up. Scoped to the contact form. */
+.contact-page__form .row { margin-left: -9px; margin-right: -9px; }
+.contact-page__form .row > [class*="col-"] { padding-left: 9px; padding-right: 9px; }
+
+/* About copy: separate the paragraphs with clear spacing + comfortable line-height
+   (the source was one block, so it rendered as a dense wall of text). */
+.about-one--about .about-one__right-text { margin-bottom: 22px; line-height: 1.85; }
+.about-one--about .about-one__right-inner p:last-child { margin-bottom: 0; }
+
+/* --- About page: coverage card + map (moved here from Contact) ------------------- */
+.altura-map-row { margin-top: 44px; }
+.altura-map-card {
+    height: 100%;
+    background: var(--alt-blue);
+    border-radius: 16px;
+    padding: 40px;
+    color: #fff;
+}
+.altura-map-card__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 22px;
+}
+.altura-map-card h3 { color: #fff; font-size: 24px; line-height: 1.3; margin: 0 0 12px; }
+.altura-map-card p { color: rgba(255, 255, 255, 0.85); line-height: 1.75; margin: 0 0 26px; }
+.altura-map-card .thm-btn { background-color: #fff; color: var(--alt-blue); }
+.altura-map-card .thm-btn::after { background: var(--alt-yellow); }
+.altura-map-card .thm-btn:hover { color: var(--alt-blue-deep); }
+.altura-map-embed { height: 100%; }
+.altura-map-embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+    border-radius: 16px;
+}
+
+@media (max-width: 991px) {
+    .altura-map-embed iframe { min-height: 320px; margin-top: 24px; }
+}
+@media (max-width: 767px) {
+    .contact-box { padding-top: 50px; padding-bottom: 20px; }
+    .contact-page { padding: 0 0 50px; }
+    .contact-page__inner { padding: 20px 18px 6px; }
+    .altura-map-card { padding: 28px 24px; }
+    .altura-map-embed iframe { min-height: 260px; margin-top: 20px; }
+    .about-one--about .about-one__right-text { margin-bottom: 18px; }
+    .altura-map-row { margin-top: 30px; }
+}
+
+/* --- Contact form feedback: success banner + validation messages ---------------- */
+.altura-form-success {
+    background: #e7f6ec;
+    color: #1b7a3d;
+    border: 1px solid #bfe6cb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 26px;
+    font-weight: 600;
+    text-align: center;
+}
+/* Delivery-unavailable notice: honest alternative-contact message shown when email is disabled. */
+.altura-form-notice {
+    background: #fff8e1;
+    color: #7a5c00;
+    border: 1px solid #ffe08a;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 26px;
+    font-weight: 600;
+    text-align: center;
+}
+.altura-form-notice a { color: #0B54CE; text-decoration: underline; }
+.altura-form-errors { color: #c0392b; margin-bottom: 18px; }
+.altura-form-errors ul { margin: 0; padding-left: 18px; }
+span.altura-field-error { display: block; color: #c0392b; font-size: 14px; margin-top: 6px; }
+.contact-page__inner input.altura-field-error,
+.contact-page__inner textarea.altura-field-error { border-color: #c0392b !important; }
+
+/* Honeypot: pushed off-screen so real users never see it; bots fill it and get filtered server-side. */
+.altura-hp { position: absolute !important; left: -5000px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* --- Preloader: brand-blue CSS spinner on a clean white backdrop ----------------
+   Replaces the template's custom loader image. .preloader already centres its child
+   via flexbox, so the spinner sits in the middle of the screen. */
+.preloader { background-color: #ffffff !important; }
+.preloader__spinner {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 5px solid rgba(11, 84, 206, 0.15);
+    border-top-color: var(--alt-blue);
+    animation: altura-spin 0.8s linear infinite;
+}
+@keyframes altura-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* "How We Can Help" cards: the hover button's glow was the template's red/orange
+   (rgb(249,77,28)). Swap it for a subtle brand-blue shadow so it matches the blue button. */
+.feauters-two__single .overlay .title .btn {
+    box-shadow: 0 10px 30px 0 rgba(11, 84, 206, 0.30);
+}
+
+/* Home "Why Choose" band: lift it off the white section with a subtle drop shadow. */
+.counter-one:not(.counter-one--counter-three) .counter-one__wrapper {
+    box-shadow: 0 24px 50px -22px rgba(6, 34, 79, 0.30);
+}
+
+/* "How We Can Help" cards: cap every feature image to the same height and focus the
+   centre (object-fit: cover), so mixed-ratio photos line up into a uniform grid.
+   width:100% and the hover zoom come from the template. */
+.feauters-two__single .img-holder .inner img {
+    height: 260px;
+    object-fit: cover;
+    object-position: center center;
 }
