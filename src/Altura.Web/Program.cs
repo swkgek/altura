@@ -2,9 +2,9 @@ using Altura.Web.Data;
 using Altura.Web.Models;
 using Altura.Web.Services;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,24 +38,45 @@ if (databaseEnabled)
         .AddEntityFrameworkStores<ApplicationDbContext>();
 }
 
-// Rate limiting for the contact form (applied to the /contact page via a convention below).
+// Rate limiting for the contact form: a per-IP, POST-only cap on contact-form submissions.
+//
+// The policy is PER CLIENT IP and only throttles POST (the actual form submission); GET requests
+// that merely render the page are never limited, so browsing the page stays unrestricted. The
+// client is identified by the connection's remote IP address — deliberately NOT the
+// X-Forwarded-For / Forwarded headers, which a caller can spoof to dodge the limit or to lock out
+// another visitor. Under IIS in-process hosting (SmarterASP.NET) the connection remote IP is the
+// real client address, so this is both accurate and tamper-resistant.
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddFixedWindowLimiter("ContactForm", limiter =>
+
+    // A GLOBAL limiter that runs on every request and decides per request what to do. It throttles
+    // ONLY POST submissions to the contact page, keyed by client IP. Everything else is unlimited:
+    // every GET (so browsing stays unrestricted), any POST to another page, and the POST that
+    // UseStatusCodePagesWithReExecute replays to "/Error" after a 4xx — none of which should spend
+    // the contact-form budget. A global limiter is used in preference to an endpoint policy because
+    // it runs reliably for every request without depending on Razor Pages endpoint-metadata plumbing.
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
     {
-        limiter.PermitLimit = 10;          // requests
-        limiter.Window = TimeSpan.FromMinutes(1);
-        limiter.QueueLimit = 0;
+        if (!HttpMethods.IsPost(httpContext.Request.Method) ||
+            !httpContext.Request.Path.StartsWithSegments("/contact", StringComparison.OrdinalIgnoreCase))
+        {
+            return RateLimitPartition.GetNoLimiter("no-limit");
+        }
+
+        // One fixed-window partition per client IP, so a single abusive client can't exhaust a
+        // shared budget and lock everyone else out.
+        var clientIp = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return RateLimitPartition.GetFixedWindowLimiter(clientIp, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,                    // submissions...
+            Window = TimeSpan.FromMinutes(1),   // ...per minute, per IP
+            QueueLimit = 0,                     // excess is rejected immediately (429), never queued
+        });
     });
 });
 
-builder.Services.AddRazorPages(options =>
-{
-    // Apply the "ContactForm" rate-limit policy to the contact page only.
-    options.Conventions.AddPageApplicationModelConvention("/contact",
-        model => model.EndpointMetadata.Add(new EnableRateLimitingAttribute("ContactForm")));
-});
+builder.Services.AddRazorPages();
 
 // Contact-form email. Delivery is swappable via Email:DeliveryMethod ("File" | "Smtp" | "Graph" |
 // "Disabled") so the provider can change WITHOUT touching the form. Secrets (the SMTP password and

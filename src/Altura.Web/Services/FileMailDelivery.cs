@@ -42,8 +42,8 @@ public class FileMailDelivery : IMailDelivery
 
         await File.WriteAllTextAsync(path, header + message.HtmlBody, cancellationToken);
 
-        _logger.LogInformation(
-            "Email written to {Path} (To: {Recipient}, Subject: {Subject}) — File delivery, not sent.",
-            path, message.ToAddress, message.Subject);
+        // Log the destination folder only — never the recipient (the filename contains their
+        // address), the subject or the body.
+        _logger.LogInformation("Email written to the {Directory} folder — File delivery, not sent.", _directory);
     }
 }

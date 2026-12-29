@@ -14,9 +14,8 @@ public class NullMailDelivery : IMailDelivery
 
     public Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
     {
-        _logger.LogWarning(
-            "Email delivery is disabled; message to {Recipient} (subject: {Subject}) was not sent.",
-            message.ToAddress, message.Subject);
+        // No recipient or subject logged: delivery is off and the enquiry details are not retained.
+        _logger.LogWarning("Email delivery is disabled; an enquiry email was not sent.");
         return Task.CompletedTask;
     }
 }

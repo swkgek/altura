@@ -44,6 +44,12 @@ public class EmailSettings
     /// <summary>Entra application client secret. Set via user-secrets / environment variable — never commit it.</summary>
     public string ClientSecret { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Maximum time, in seconds, to wait for a single Microsoft Graph send before abandoning it, so a
+    /// slow or hung Graph call cannot block the contact-form request indefinitely. Defaults to 30.
+    /// </summary>
+    public int GraphSendTimeoutSeconds { get; set; } = 30;
+
     // --- Addressing / branding ---
     /// <summary>Address notifications are sent from (defaults to <see cref="UserName"/> if blank for SMTP).</summary>
     public string FromAddress { get; set; } = string.Empty;

@@ -54,11 +54,11 @@ public class SmtpMailDelivery : IMailDelivery
             await client.SendAsync(mime, cancellationToken);
             await client.DisconnectAsync(quit: true, cancellationToken);
 
-            _logger.LogInformation("SMTP email sent to {Recipient} (subject: {Subject}).", message.ToAddress, message.Subject);
+            _logger.LogInformation("SMTP email sent from {Sender}.", fromAddress);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "SMTP send failed for {Recipient} (subject: {Subject}).", message.ToAddress, message.Subject);
+            _logger.LogError(ex, "SMTP send failed from {Sender}.", fromAddress);
             throw;
         }
     }

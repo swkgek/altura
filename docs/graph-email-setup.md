@@ -116,6 +116,14 @@ Set the values as **application-pool environment variables** so they live at the
 in the Git repo and **not** in the deployed content folder, so the GitHub Actions Web Deploy never
 overwrites or exposes them.
 
+> **Hosting support confirmed.** SmarterASP.NET supports per-account environment variables set at the
+> IIS **application-pool** level — the exact mechanism this provider depends on. They are managed from
+> **Control Panel → Advanced → Pool Manager → Actions → Environment Variables** and are readable from
+> the app through the normal .NET configuration / `Environment` APIs. Two caveats: variable names must
+> be **unique within the application pool** (the `Email__…` names here are), and a change only takes
+> effect once the **app pool is recycled**.
+> _(Sources: SmarterASP.NET KB — [set an environment variable](https://www.smarterasp.net/support/kb/a2437/how-to-set-environment-variable-for-your-account.aspx) and [use an environment variable](https://www.smarterasp.net/support/kb/a2157/how-to-use-environment-variable-that-set-in-your-account.aspx). Content was rephrased for compliance with licensing restrictions.)_
+
 1. SmarterASP.NET **Control Panel → Advanced → Pool Manager → Actions → Environment Variables**.
 2. Add:
    - `Email__DeliveryMethod` = `Graph`
@@ -191,3 +199,60 @@ Requires the live tenant, so **cannot** be verified yet:
 To disable Graph instantly, set `Email__DeliveryMethod` back to `Disabled` on SmarterASP.NET and
 recycle the app pool. The contact form reverts to showing the alternative contact method; no
 redeploy is required.
+
+---
+
+## Part H — Client-secret rotation & renewal
+
+The Entra **client secret expires** (you chose a 12–24 month expiry in Part A, step 3). When it
+lapses, Graph token acquisition fails and the contact form shows its friendly "couldn't send"
+message — **no false success and no data lost**; the visitor simply sees the alternative contact
+details. Rotate the secret **before** expiry, and immediately if it is ever exposed.
+
+**Diarise the expiry** when you create the secret, with a reminder ~4 weeks ahead.
+
+### Rotate with zero downtime (overlap method)
+
+Entra lets an app hold **more than one** client secret at once, so you can roll the new secret in
+before retiring the old one:
+
+1. **Entra admin center → App registrations →** `Altura Website Mailer` **→ Certificates & secrets →
+   New client secret.** Description e.g. `Altura website 2026-12`, expiry 12–24 months. **Copy the new
+   _Value_ immediately** (shown only once).
+2. Update `Email__ClientSecret` on SmarterASP.NET (Part C) to the **new** value and **recycle the app
+   pool.** The old secret is still valid at this moment, so there is no outage.
+3. Submit a test enquiry (or use Part D locally) to confirm sending still works on the new secret.
+4. Back in **Certificates & secrets**, **delete the old secret.** Only the new one remains.
+
+Nothing in the repository changes during a rotation — the secret lives only in the app-pool
+environment variable. `TenantId` and `ClientId` are untouched (rotation replaces the secret only).
+
+> **If a secret is leaked**, skip the overlap: delete it in Entra at once (which blocks it
+> immediately), create a replacement, set it on the host and recycle. Until the new secret is in
+> place the form degrades safely to the alternative-contact message.
+
+---
+
+## Part I — Deploying the Graph code & going live
+
+The Graph provider code lives on the **`feature/graph-email`** branch. Deployment to production is
+driven by the repository's existing GitHub Actions workflow, **"Deploy to SmarterASP.NET
+(Production)"** (`.github/workflows/deploy.yml`):
+
+- It is **manual only** (`workflow_dispatch`) and **guarded to the `main` branch**, so a deploy can
+  never run from a feature branch.
+- It builds and publishes **Release**, syncs the output to SmarterASP.NET via **Web Deploy
+  (MSDeploy)** using the `WEBDEPLOY_*` GitHub secrets, and finishes with a post-deploy HTTPS smoke
+  test.
+
+**Go-live sequence:**
+
+1. Merge `feature/graph-email` into `main` via a reviewed pull request.
+2. Complete the Microsoft 365 setup (Parts A–B) and set the SmarterASP.NET environment variables
+   (Part C) — including `Email__DeliveryMethod = Graph` — then recycle the app pool.
+3. Run the **Deploy to SmarterASP.NET (Production)** workflow from `main`.
+4. Work through the live test in the Part E checklist.
+
+Once the code is deployed, **turning Graph on or off is purely an environment-variable change**
+(`Email__DeliveryMethod` = `Graph` ↔ `Disabled`) plus an app-pool recycle — **no redeploy required.**
+See **Part G** for the one-step rollback.
