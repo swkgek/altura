@@ -74,13 +74,13 @@
                             </div>
                             @if (Model.Submitted)
                             {
-                                <div class="altura-form-success">
+                                <div class="altura-form-success" role="status" aria-live="polite">
                                     Thanks &mdash; your message has been sent. We'll be in touch shortly.
                                 </div>
                             }
                             @if (Model.DeliveryUnavailable)
                             {
-                                <div class="altura-form-notice">
+                                <div class="altura-form-notice" role="status" aria-live="polite">
                                     Thanks for getting in touch. Our online enquiry form isn't available right now &mdash;
                                     please email us at <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>
                                     or call <a href="tel:@(Model.ContactPhone.Replace(" ", string.Empty))">@Model.ContactPhone</a>
@@ -89,7 +89,7 @@
                             }
                             <form method="post" id="contactForm" class="contact-page__form" novalidate>
                                 @Html.AntiForgeryToken()
-                                <div asp-validation-summary="ModelOnly" class="altura-form-errors"></div>
+                                <div asp-validation-summary="ModelOnly" class="altura-form-errors" role="alert"></div>
                                 <div class="altura-hp" aria-hidden="true">
                                     <label>Leave this field empty
                                         <input asp-for="Form.Website" type="text" tabindex="-1" autocomplete="off">
@@ -98,39 +98,44 @@
                                 <div class="row">
                                     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
                                         <div class="contact-page__input-box">
-                                            <input asp-for="Form.Name" type="text" placeholder="Your name">
-                                            <span asp-validation-for="Form.Name" class="altura-field-error"></span>
+                                            <label asp-for="Form.Name" class="altura-sr-only">Your name</label>
+                                            <input asp-for="Form.Name" type="text" placeholder="Your name" aria-describedby="Form_Name-error">
+                                            <span asp-validation-for="Form.Name" id="Form_Name-error" class="altura-field-error"></span>
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
                                         <div class="contact-page__input-box">
-                                            <input asp-for="Form.Phone" type="text" placeholder="Phone number">
-                                            <span asp-validation-for="Form.Phone" class="altura-field-error"></span>
+                                            <label asp-for="Form.Phone" class="altura-sr-only">Phone number</label>
+                                            <input asp-for="Form.Phone" type="text" placeholder="Phone number" aria-describedby="Form_Phone-error">
+                                            <span asp-validation-for="Form.Phone" id="Form_Phone-error" class="altura-field-error"></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
                                         <div class="contact-page__input-box">
-                                            <input asp-for="Form.Email" type="email" placeholder="Email address">
-                                            <span asp-validation-for="Form.Email" class="altura-field-error"></span>
+                                            <label asp-for="Form.Email" class="altura-sr-only">Email address</label>
+                                            <input asp-for="Form.Email" type="email" placeholder="Email address" aria-describedby="Form_Email-error">
+                                            <span asp-validation-for="Form.Email" id="Form_Email-error" class="altura-field-error"></span>
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
                                         <div class="contact-page__input-box">
-                                            <input asp-for="Form.Subject" type="text" placeholder="Subject">
-                                            <span asp-validation-for="Form.Subject" class="altura-field-error"></span>
+                                            <label asp-for="Form.Subject" class="altura-sr-only">Subject</label>
+                                            <input asp-for="Form.Subject" type="text" placeholder="Subject" aria-describedby="Form_Subject-error">
+                                            <span asp-validation-for="Form.Subject" id="Form_Subject-error" class="altura-field-error"></span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
                                         <div class="contact-page__input-box">
-                                            <textarea asp-for="Form.Message" placeholder="Write message"></textarea>
-                                            <span asp-validation-for="Form.Message" class="altura-field-error"></span>
+                                            <label asp-for="Form.Message" class="altura-sr-only">Your message</label>
+                                            <textarea asp-for="Form.Message" placeholder="Write message" aria-describedby="Form_Message-error"></textarea>
+                                            <span asp-validation-for="Form.Message" id="Form_Message-error" class="altura-field-error"></span>
                                         </div>
                                         <div class="contact-page__btn">
-                                            <button type="submit">
+                                            <button type="submit" id="contactSubmit">
                                                 <span class="thm-btn">Send us a message<i class="fa fa-angle-double-right"
                                                         aria-hidden="true"></i></span>
                                             </button>
@@ -150,31 +155,57 @@
 
 @section Scripts {
     <script>
-        // Client-side validation via the template's already-loaded jQuery Validate.
-        // (Server-side validation in ContactModel is the real guard; this is a UX nicety.)
+        // Client-side validation via the template's already-loaded jQuery Validate, plus a guard
+        // against accidental double submission. The real safeguards stay server-side in
+        // ContactModel (validation, the honeypot check, anti-forgery and Post-Redirect-Get); this
+        // is a progressive-enhancement layer and the form works fully without it.
         (function () {
             var form = document.getElementById("contactForm");
-            if (!form || !window.jQuery || !jQuery.fn || !jQuery.fn.validate) return;
-            jQuery(form).validate({
-                rules: {
-                    "Form.Name": { required: true },
-                    "Form.Email": { required: true, email: true },
-                    "Form.Message": { required: true }
-                },
-                messages: {
-                    "Form.Name": "Please enter your name.",
-                    "Form.Email": {
-                        required: "Please enter your email address.",
-                        email: "Please enter a valid email address."
+            if (!form) return;
+
+            var submitBtn = document.getElementById("contactSubmit");
+
+            // Once a (valid) submission is under way, disable the button so an impatient second
+            // click can't post the same enquiry twice.
+            function lockSubmit() {
+                if (!submitBtn) return;
+                submitBtn.disabled = true;
+                submitBtn.setAttribute("aria-disabled", "true");
+            }
+
+            if (window.jQuery && jQuery.fn && jQuery.fn.validate) {
+                jQuery(form).validate({
+                    rules: {
+                        "Form.Name": { required: true },
+                        "Form.Email": { required: true, email: true },
+                        "Form.Message": { required: true }
                     },
-                    "Form.Message": "Please enter a message."
-                },
-                errorClass: "altura-field-error",
-                errorElement: "span",
-                errorPlacement: function (error, element) {
-                    error.appendTo(element.closest(".contact-page__input-box"));
-                }
-            });
+                    messages: {
+                        "Form.Name": "Please enter your name.",
+                        "Form.Email": {
+                            required: "Please enter your email address.",
+                            email: "Please enter a valid email address."
+                        },
+                        "Form.Message": "Please enter a message."
+                    },
+                    errorClass: "altura-field-error",
+                    errorElement: "span",
+                    errorPlacement: function (error, element) {
+                        error.appendTo(element.closest(".contact-page__input-box"));
+                    },
+                    // Runs only when the form is valid: lock the button, then submit.
+                    submitHandler: function (f) {
+                        lockSubmit();
+                        f.submit();
+                    }
+                });
+            } else {
+                // Fallback when jQuery Validate isn't present: lock on native submit, deferred so
+                // the browser finishes posting the form before the button is disabled.
+                form.addEventListener("submit", function () {
+                    window.setTimeout(lockSubmit, 0);
+                });
+            }
         })();
     </script>
 }

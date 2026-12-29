@@ -54,7 +54,7 @@ public class EnquiryMailer : IEnquiryMailer
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Acknowledgement to {Customer} failed; internal notification was already sent.", enquiry.Email);
+            _logger.LogWarning(ex, "Customer acknowledgement email failed; the internal enquiry notification had already been sent.");
         }
     }
 }

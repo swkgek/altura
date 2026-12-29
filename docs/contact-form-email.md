@@ -15,15 +15,17 @@ Delivery is **decoupled from the form**:
 
 - `IEnquiryMailer` (`EnquiryMailer`) — composes the two emails from the submission. The page only
   depends on this.
-- `IMailDelivery` — the actual send. Three implementations:
+- `IMailDelivery` — the actual send. Four implementations:
   - `FileMailDelivery` — writes each email to disk as `.html` (local development / testing).
   - `SmtpMailDelivery` — sends via SMTP (MailKit); built for Microsoft 365.
+  - `GraphMailDelivery` — sends via Microsoft Graph (app-only / OAuth 2.0 client credentials,
+    mailbox-scoped). Setup guide: **`docs/graph-email-setup.md`**.
   - `NullMailDelivery` — sends nothing (used when delivery is "Disabled", the production default).
 - `EnquiryEmailTemplates` — the branded HTML (Altura blue `#0B54CE`, yellow `#FFC400`, navy `#06224F`).
 
 Which delivery is used is chosen by **config only** (`Email:DeliveryMethod` = `File` | `Smtp` |
-`Disabled`), so a different production provider (e.g. Microsoft Graph, SendGrid) can be added as a
-new `IMailDelivery` **without touching the form, the templates or the enquiry logic**.
+`Graph` | `Disabled`), so the provider can change **without touching the form, the templates or the
+enquiry logic**.
 
 When delivery is `Disabled`, the contact page does **not** claim a successful send — it shows an
 alternative contact method (email + phone) so a visitor is never falsely told their enquiry went
@@ -50,11 +52,12 @@ so the whole submission journey can be tested locally.
 
 **Production defaults to `Email:DeliveryMethod = "Disabled"`** (set in `appsettings.json`, reaffirmed
 in `appsettings.Production.json`): the site deploys with the contact form showing an alternative
-contact method and **no credentials required**. To turn on real sending, switch the method to `Smtp`
-(or add Graph — see below) and supply the mailbox credentials via environment variables. `File`
-delivery may also be enabled in production for controlled deployment testing.
+contact method and **no credentials required**. To turn on real sending, switch the method to
+`Graph` (recommended — see `docs/graph-email-setup.md`) or `Smtp`, and supply the credentials via
+environment variables. `File` delivery may also be enabled in production for controlled deployment
+testing.
 
-### 1. Microsoft 365 — the shared mailbox nuance
+### 1. Microsoft 365 — the shared mailbox nuance (SMTP)
 
 `enquiries@alturarisk.co.uk` is a **shared mailbox**. Shared mailboxes don't have their own sign-in
 password. To send "as" it over SMTP, authenticate as a **licensed user account that has _Send As_ (or
@@ -69,8 +72,8 @@ Also in Microsoft 365:
 - **Authenticated SMTP** must be enabled for that sending account
   (admin centre → the user → *Mail* → *Manage email apps* → *Authenticated SMTP*), **and** SMTP AUTH
   must not be disabled org-wide (`Get-TransportConfig | fl SmtpClientAuthenticationDisabled`).
-- If the account has MFA / Security Defaults, SMTP AUTH may be blocked. If so, use the Graph option
-  below instead.
+- If the account has MFA / Security Defaults, SMTP AUTH may be blocked. If so, use **Microsoft
+  Graph** (section 3) instead — it is the recommended option and avoids SMTP AUTH entirely.
 
 ### 2. Supply the secret (never commit it)
 
@@ -90,19 +93,25 @@ The SMTP password is read from `Email:Password`, supplied **outside** the code:
 If SMTP is selected but not fully configured, the form shows a friendly error and logs the exact
 reason — it won't crash. While delivery is Disabled, the form shows the alternative contact method.
 
-### 3. (Recommended alternative) Microsoft Graph
+### 3. Microsoft Graph (recommended — already implemented)
 
-If the tenant blocks SMTP AUTH, add a `GraphMailDelivery : IMailDelivery` using an Entra app
-registration (client credentials) with the **Mail.Send** application permission, then set
-`Email:DeliveryMethod` accordingly. Because delivery is abstracted, this is a drop-in addition — the
-form and templates don't change.
+`GraphMailDelivery` sends via Microsoft Graph using **app-only authentication** (OAuth 2.0 client
+credentials), scoped to the `enquiries@alturarisk.co.uk` mailbox through **Exchange Online RBAC** —
+no tenant-wide access and no shared-mailbox password. Set `Email:DeliveryMethod = Graph` plus
+`Email:TenantId`, `Email:ClientId` and the `Email:ClientSecret` secret.
+
+Full step-by-step setup — Microsoft Entra app registration, Exchange Online RBAC for Applications,
+and SmarterASP.NET configuration — is in **`docs/graph-email-setup.md`**. The delivery is abstracted
+behind `IMailDelivery`, so switching to Graph does not change the form, the templates or the enquiry
+logic.
 
 ## Remaining production checklist
 
-- [ ] Decide the sending account (licensed user with *Send As* on the shared mailbox) **or** choose Graph.
-- [ ] Enable Authenticated SMTP for that account (or set up the Graph app registration).
-- [ ] Set `Email:UserName` (if not in appsettings) and the `Email__Password` secret on the server.
-- [ ] Switch `Email:DeliveryMethod` from `Disabled` to `Smtp` (or `Graph`) in the production environment.
+- [ ] Choose the provider: **Graph** (recommended, see `docs/graph-email-setup.md`) **or** SMTP
+      (licensed user with *Send As* on the shared mailbox).
+- [ ] Complete the provider setup (Entra app + Exchange RBAC for Graph, or Authenticated SMTP for SMTP).
+- [ ] Set the secret on the server (`Email__ClientSecret` for Graph, or `Email__Password` for SMTP) — never in the repo.
+- [ ] Switch `Email:DeliveryMethod` from `Disabled` to `Graph` (or `Smtp`) in the production environment.
 - [ ] Verify SPF/DKIM for `alturarisk.co.uk` so the acknowledgement to customers doesn't land in spam
       (123 Reg DNS + Microsoft 365 DKIM).
 - [ ] Send one live test and confirm both emails arrive and *Reply* on the internal one goes to the customer.
@@ -110,5 +119,4 @@ form and templates don't change.
 ## Optional future enhancements
 
 - Persist each enquiry to the database (`ApplicationDbContext`) as a backup / admin inbox.
-- Add Microsoft Graph delivery (above).
 - Add a CAPTCHA if honeypot proves insufficient against spam.
