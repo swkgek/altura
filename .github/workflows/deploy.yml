@@ -92,12 +92,7 @@ jobs:
           WEBDEPLOY_USERNAME: ${{ secrets.WEBDEPLOY_USERNAME }}
           WEBDEPLOY_PASSWORD: ${{ secrets.WEBDEPLOY_PASSWORD }}
         run: |
-          # Deterministic native-argument passing so the quoted setting values below reach
-          # msdeploy with their quotes intact. This is what makes special characters in the
-          # credentials safe (see the destination construction).
-          $PSNativeCommandArgumentPassing = 'Standard'
-
-          # Fail early if any secret is missing (generic message — no values printed).
+          # Validate the secrets are present (generic message — no values printed).
           foreach ($name in 'WEBDEPLOY_SERVER','WEBDEPLOY_SITE','WEBDEPLOY_USERNAME','WEBDEPLOY_PASSWORD') {
             if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
               Write-Error "Required secret '$name' is not set."
@@ -105,42 +100,54 @@ jobs:
             }
           }
 
-          # Each value is wrapped in double quotes so spaces, commas and other special characters
-          # in the credentials are preserved (msdeploy treats an UNquoted comma as a setting
-          # separator). Values are read straight from environment variables, so PowerShell never
-          # re-parses them; all four are GitHub secrets (masked in logs); the destination string
-          # is never echoed. WEBDEPLOY_SERVER is the full Web Deploy handler URL
-          # (https://<host>:8172/msdeploy.axd?site=<site>) used as computerName, and WEBDEPLOY_SITE
-          # is the IIS application path used as contentPath.
-          $source = '-source:contentPath="' + $env:PUBLISH_DIR + '"'
-          $dest = '-dest:' +
-            'contentPath="'  + $env:WEBDEPLOY_SITE     + '",' +
-            'computerName="' + $env:WEBDEPLOY_SERVER   + '",' +
-            'userName="'     + $env:WEBDEPLOY_USERNAME + '",' +
-            'password="'     + $env:WEBDEPLOY_PASSWORD + '",' +
-            'authType="Basic"'
+          # Invoke msdeploy through the .NET Process API with a VERBATIM argument string rather
+          # than the PowerShell call operator. PowerShell 7.3+ "Standard" native-argument passing
+          # escapes embedded quotes as \" , which msdeploy does NOT understand (it is not a CRT
+          # argv parser) — that produced the earlier "Unrecognized argument" / exit -1 failure.
+          # The Process API passes the command line through unchanged, so msdeploy receives real
+          # double quotes and parses each setting correctly.
+          #
+          # Every value is wrapped in double quotes so special characters are preserved, including
+          # spaces and commas (msdeploy treats an UNquoted comma as a setting separator). Values are
+          # read straight from environment variables (PowerShell never re-parses them); all four are
+          # GitHub secrets (masked in logs); the argument string is never echoed.
+          #   -source contentPath = the local publish folder
+          #   -dest   contentPath = WEBDEPLOY_SITE (the IIS application path)
+          #   computerName        = WEBDEPLOY_SERVER (full handler URL …/msdeploy.axd?site=<site>)
+          #   -enableRule:AppOffline      -> app_offline.htm during sync releases file locks
+          #   -enableRule:DoNotDeleteRule -> never delete server files absent from the package
+          #   -skip App_Data              -> never overwrite OR delete server-side runtime data
+          #   (no -allowUntrusted)        -> TLS certificate validation stays ON
+          $arguments =
+            '-verb:sync ' +
+            '-source:contentPath="' + $env:PUBLISH_DIR + '" ' +
+            '-dest:contentPath="' + $env:WEBDEPLOY_SITE + '",computerName="' + $env:WEBDEPLOY_SERVER + '",userName="' + $env:WEBDEPLOY_USERNAME + '",password="' + $env:WEBDEPLOY_PASSWORD + '",authType="Basic" ' +
+            '-enableRule:AppOffline ' +
+            '-enableRule:DoNotDeleteRule ' +
+            '-skip:objectName=dirPath,absolutePath=App_Data ' +
+            '-retryAttempts:2 -retryInterval:3000'
+
+          $psi = [System.Diagnostics.ProcessStartInfo]::new()
+          $psi.FileName = $env:MSDEPLOY
+          $psi.Arguments = $arguments
+          $psi.UseShellExecute = $false
+          $psi.RedirectStandardOutput = $true
+          $psi.RedirectStandardError = $true
 
           Write-Host 'Starting MSDeploy sync (credentials hidden)...'
+          $proc = [System.Diagnostics.Process]::Start($psi)
+          # Async reads avoid a pipe-buffer deadlock while the process is running.
+          $stdoutTask = $proc.StandardOutput.ReadToEndAsync()
+          $stderrTask = $proc.StandardError.ReadToEndAsync()
+          $proc.WaitForExit()
+          $stdout = $stdoutTask.Result
+          $stderr = $stderrTask.Result
+          if ($stdout) { Write-Host $stdout }
+          if ($stderr) { Write-Host $stderr }
 
-          # -enableRule:AppOffline      -> drop app_offline.htm during sync so the running app
-          #                                releases file locks, then remove it afterwards.
-          # -enableRule:DoNotDeleteRule -> never delete server files absent from the package.
-          # -skip App_Data              -> never overwrite OR delete server-side runtime data
-          #                                (a skip rule excludes the path from both directions).
-          # No -allowUntrusted          -> TLS certificate validation stays ON.
-          & $env:MSDEPLOY `
-            '-verb:sync' `
-            $source `
-            $dest `
-            '-enableRule:AppOffline' `
-            '-enableRule:DoNotDeleteRule' `
-            '-skip:objectName=dirPath,absolutePath=App_Data' `
-            '-retryAttempts:2' `
-            '-retryInterval:3000'
-
-          if ($LASTEXITCODE -ne 0) {
-            Write-Error "MSDeploy failed with exit code $LASTEXITCODE."
-            exit $LASTEXITCODE
+          if ($proc.ExitCode -ne 0) {
+            Write-Error "MSDeploy failed with exit code $($proc.ExitCode)."
+            exit $proc.ExitCode
           }
           Write-Host 'MSDeploy sync completed.'
 
