@@ -39,3 +39,9 @@ dist/
 
 # ASP.NET Core secrets are stored outside the repo via User Secrets.
 # Never commit real connection strings, passwords or API keys.
+
+# Locally generated contact-form emails (File delivery used in development)
+**/App_Data/sent-emails/
+
+# Publish output (build artifact)
+publish/
