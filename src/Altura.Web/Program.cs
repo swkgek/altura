@@ -57,15 +57,21 @@ builder.Services.AddRazorPages(options =>
         model => model.EndpointMetadata.Add(new EnableRateLimitingAttribute("ContactForm")));
 });
 
-// Contact-form email. Delivery is swappable via Email:DeliveryMethod ("File" | "Smtp" | "Disabled")
-// so a production provider (SMTP relay or Microsoft Graph) can be integrated later WITHOUT changing
-// the form. Any SMTP password comes from user-secrets / environment variables — never committed.
+// Contact-form email. Delivery is swappable via Email:DeliveryMethod ("File" | "Smtp" | "Graph" |
+// "Disabled") so the provider can change WITHOUT touching the form. Secrets (the SMTP password and
+// the Graph client secret) come from user-secrets / environment variables — never committed.
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection(EmailSettings.SectionName));
 
 var emailDelivery = builder.Configuration.GetValue<string>($"{EmailSettings.SectionName}:DeliveryMethod");
 if (string.Equals(emailDelivery, "Smtp", StringComparison.OrdinalIgnoreCase))
 {
     builder.Services.AddTransient<IMailDelivery, SmtpMailDelivery>();
+}
+else if (string.Equals(emailDelivery, "Graph", StringComparison.OrdinalIgnoreCase))
+{
+    // Microsoft Graph (app-only / client credentials, mailbox-scoped). Credentials are read from
+    // configuration and the Graph client is built lazily at send time.
+    builder.Services.AddTransient<IMailDelivery, GraphMailDelivery>();
 }
 else if (string.Equals(emailDelivery, "File", StringComparison.OrdinalIgnoreCase))
 {
