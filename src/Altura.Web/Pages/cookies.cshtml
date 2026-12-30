@@ -1,0 +1,101 @@
+@page
+@model CookiesModel
+@{
+    ViewData["Title"] = "Cookie Policy | Altura Risk & Compliance";
+    ViewData["MetaDescription"] = "The cookies this website uses. Altura Risk & Compliance uses only strictly necessary cookies — no analytics, advertising or tracking — so no cookie consent banner is required.";
+}
+
+<!--Page Header Start-->
+<section class="page-header clearfix" style="background-image: url(/assets/images/backgrounds/page-header-bg.jpg);">
+    <div class="container">
+        <div class="page-header__inner clearfix">
+            <h2 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">Cookie Policy</h2>
+            <ul class="thm-breadcrumb list-unstyled wow slideInUp animated" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                <li><a href="/">Home</a></li>
+                <li><i class="fa fa-angle-double-right" aria-hidden="true"></i></li>
+                <li>Cookie Policy</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="altura-legal">
+    <div class="container">
+        <div class="altura-legal__inner">
+            <p class="altura-legal__updated">Last updated: @Model.LastUpdated</p>
+
+            <p>This cookie policy explains the cookies and similar technologies used by this website. It should be read
+                alongside our <a asp-page="/privacy">Privacy Policy</a>.</p>
+
+            <h2>1. What are cookies and similar technologies?</h2>
+            <p>Cookies are small text files that a website stores on your device. "Similar technologies" include things
+                like browser <em>web storage</em>. UK law (the Privacy and Electronic Communications Regulations, PECR)
+                treats these together as "storage and access technologies". They require your consent <strong>unless</strong>
+                they are <strong>strictly necessary</strong> to provide a service you have asked for.</p>
+
+            <h2>2. Our approach</h2>
+            <p>We keep cookies to the minimum. This website:</p>
+            <ul>
+                <li>uses <strong>only strictly necessary cookies</strong> that are essential for the contact form and
+                    site security;</li>
+                <li>does <strong>not</strong> use any analytics, advertising, profiling or tracking cookies;</li>
+                <li>does <strong>not</strong> load third-party content that would set cookies (web fonts are served from
+                    our own site, and we do not embed third-party maps, videos or social media feeds); and</li>
+                <li>does <strong>not</strong> store any non-essential information in your browser's local or session
+                    storage.</li>
+            </ul>
+            <p>Because the website uses <strong>only strictly necessary cookies</strong>, it does not need — and does
+                not show — a cookie consent banner. Strictly necessary cookies are exempt from the consent requirement
+                under PECR, so a banner would add friction without any privacy benefit.</p>
+
+            <h2>3. Cookies this website uses</h2>
+            <p>These cookies are set by this website itself (first-party). They do not track you across other websites
+                and are not used for advertising or analytics.</p>
+            <table class="altura-legal__table">
+                <thead>
+                    <tr><th>Cookie</th><th>Purpose</th><th>Type</th><th>Expiry</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>.AspNetCore.Antiforgery.&lt;id&gt;</code></td>
+                        <td>Security. Protects the contact form against cross-site request forgery (CSRF) by confirming
+                            that a submission genuinely came from our form.</td>
+                        <td>Strictly necessary</td>
+                        <td>Session (deleted when you close your browser)</td>
+                    </tr>
+                    <tr>
+                        <td><code>.AspNetCore.Mvc.CookieTempDataProvider</code></td>
+                        <td>Functionality. Briefly carries the "thank you — your message has been sent" confirmation
+                            across the page redirect after you submit the contact form.</td>
+                        <td>Strictly necessary</td>
+                        <td>Session / transient (cleared once the confirmation has been shown)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>These cookies are only set in connection with the contact form. If you never visit the contact page, you
+                may not receive them at all.</p>
+
+            <h2>4. Web storage and other technologies</h2>
+            <p>This website does not store any information in your browser's <strong>local storage</strong> or
+                <strong>session storage</strong>, and does not use tracking pixels, device fingerprinting or similar
+                technologies.</p>
+
+            <h2>5. Third-party cookies</h2>
+            <p>There are <strong>no third-party cookies</strong> on this website. We self-host our web fonts and have
+                removed third-party embeds, so loading our pages does not cause your browser to contact advertising,
+                analytics or social-media networks.</p>
+
+            <h2>6. Managing cookies</h2>
+            <p>You can control or delete cookies through your browser settings, and set your browser to block cookies.
+                Please note that the cookies above are strictly necessary — if you block them, the contact form may not
+                work correctly. You can still reach us by email at
+                <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>.</p>
+
+            <h2>7. Changes to this policy</h2>
+            <p>If we introduce any new cookies or technologies in future (for example analytics), we will update this
+                policy and, where the law requires it, ask for your consent first. This policy was last updated on
+                <strong>@Model.LastUpdated</strong>.</p>
+        </div>
+    </div>
+</section>

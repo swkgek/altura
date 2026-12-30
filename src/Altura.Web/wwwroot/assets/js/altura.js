@@ -769,6 +769,7 @@
     const tinyElm = document.querySelectorAll(".thm-tiny__slider");
     tinyElm.forEach(function (tinyElm) {
       const tinyOptions = JSON.parse(tinyElm.dataset.tinyOptions);
+      tinyOptions.useLocalStorage = false; // Privacy: never persist slider state to browser web storage (avoids non-essential storage under PECR)
       let thmTinySlider = tns(tinyOptions);
     });
   }
