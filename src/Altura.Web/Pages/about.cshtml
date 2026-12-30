@@ -75,27 +75,19 @@
                     <!-- End About One Right-->
                 </div>
 
-                <!--Map + coverage card-->
+                @* Coverage card. The second card that used to sit beside this one (a static
+                   "Yorkshire, United Kingdom" panel with a Google Maps link) repeated the same
+                   information and has been removed; this card now spans the row on its own and is
+                   centred on large screens. No map is embedded and no third-party request is made. *@
                 <div class="row altura-map-row">
-                    <div class="col-lg-5">
-                        <div class="altura-map-card">
-                            <div class="altura-map-card__icon"><span class="icon-pin"></span></div>
+                    <div class="col-lg-10 offset-lg-1">
+                        <div class="altura-map-card altura-map-card--solo">
+                            <div class="altura-map-card__icon"><span class="icon-pin" aria-hidden="true"></span></div>
                             <h3>Based in Yorkshire</h3>
                             <p>We support businesses across Yorkshire and the surrounding areas, providing on-site
                                 and remote health, safety and compliance support wherever you need us.</p>
                             <a href="/contact" class="thm-btn">Get in Touch <i class="fa fa-angle-double-right"
                                     aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-7">
-                        <div class="altura-map-embed altura-map-embed--static">
-                            <div class="altura-map-embed__inner">
-                                <span class="icon-pin" aria-hidden="true"></span>
-                                <h3>Yorkshire, United Kingdom</h3>
-                                <p>On-site across Yorkshire and remote support throughout the UK.</p>
-                                <a class="altura-map-embed__btn" href="https://www.google.com/maps/search/?api=1&query=Leeds%2C+UK" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
-                                <p class="altura-map-embed__note">Opens in a new tab on Google Maps. No map is embedded here, so no third-party cookies are set on this page.</p>
-                            </div>
                         </div>
                     </div>
                 </div>
