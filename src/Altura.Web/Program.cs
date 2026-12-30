@@ -131,10 +131,10 @@ if (!app.Environment.IsDevelopment())
         headers["Content-Security-Policy"] =
             "default-src 'self'; " +
             "script-src 'self' 'unsafe-inline'; " +
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-            "font-src 'self' https://fonts.gstatic.com data:; " +
+            "style-src 'self' 'unsafe-inline'; " +
+            "font-src 'self' data:; " +
             "img-src 'self' data: https:; " +
-            "frame-src https://www.google.com https://maps.google.com; " +
+            "frame-src 'none'; " +
             "connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
         await next();
     });

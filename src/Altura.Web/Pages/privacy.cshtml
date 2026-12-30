@@ -1,0 +1,188 @@
+@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Privacy Policy | Altura Risk & Compliance";
+    ViewData["MetaDescription"] = "How Altura Risk & Compliance Ltd collects, uses and protects personal information submitted through this website, your data protection rights under UK GDPR, and how to contact us.";
+}
+
+<!--Page Header Start-->
+<section class="page-header clearfix" style="background-image: url(/assets/images/backgrounds/page-header-bg.jpg);">
+    <div class="container">
+        <div class="page-header__inner clearfix">
+            <h2 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">Privacy Policy</h2>
+            <ul class="thm-breadcrumb list-unstyled wow slideInUp animated" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                <li><a href="/">Home</a></li>
+                <li><i class="fa fa-angle-double-right" aria-hidden="true"></i></li>
+                <li>Privacy Policy</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="altura-legal">
+    <div class="container">
+        <div class="altura-legal__inner">
+            <p class="altura-legal__updated">Last updated: @Model.LastUpdated</p>
+
+            <p>This privacy policy explains how <strong>Altura Risk &amp; Compliance Ltd</strong> ("we", "us", "our")
+                collects, uses and protects personal information when you use this website and when you contact us
+                through it. We are committed to protecting your privacy and to handling your personal information in
+                line with the <strong>UK General Data Protection Regulation (UK GDPR)</strong> and the
+                <strong>Data Protection Act 2018</strong>.</p>
+
+            <h2>1. Who we are (data controller)</h2>
+            <p>Altura Risk &amp; Compliance Ltd is the <strong>data controller</strong> responsible for the personal
+                information collected through this website.</p>
+            <ul>
+                <li><strong>Company name:</strong> Altura Risk &amp; Compliance Ltd</li>
+                <li><strong>Registered office:</strong> <em>[Registered office address — to be confirmed by Altura]</em></li>
+                <li><strong>Company registration number:</strong> <em>[Companies House number — to be confirmed by Altura]</em></li>
+                <li><strong>ICO registration reference:</strong> <em>[ICO data protection registration — to be confirmed by Altura]</em></li>
+                <li><strong>Email:</strong> <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a></li>
+                <li><strong>Telephone:</strong> <a href="tel:@Model.ContactPhoneHref">@Model.ContactPhone</a></li>
+            </ul>
+            <p>If you have any questions about this policy, or about how we handle your personal information, please
+                contact us using the details above.</p>
+
+            <h2>2. What this policy covers</h2>
+            <p>This policy covers personal information collected through this website — primarily when you submit an
+                enquiry using our contact form, together with limited technical information created automatically when
+                any website is visited (see section 4). It does not cover any separate processing Altura carries out
+                offline or under a direct contract with a client, which is governed by the arrangements agreed with
+                you at that time.</p>
+
+            <h2>3. Personal information we collect</h2>
+            <p>When you complete and submit our contact form we collect the information you provide:</p>
+            <ul>
+                <li><strong>Your name</strong> (required);</li>
+                <li><strong>Your email address</strong> (required);</li>
+                <li><strong>Your telephone number</strong> (optional);</li>
+                <li><strong>A subject line</strong> (optional); and</li>
+                <li><strong>Your message</strong> (required).</li>
+            </ul>
+            <p>We ask only for the information we need to respond to your enquiry. Please avoid including special
+                category data (such as health information) in your message unless it is necessary for your enquiry.</p>
+            <p><strong>Technical information.</strong> Like virtually all websites, our hosting provider automatically
+                records limited technical information in server logs for security and reliability — for example your IP
+                address, the date and time of a request, and basic browser information. We do not use this information
+                to identify or profile individual visitors.</p>
+
+            <h2>4. How and why we use your information, and our lawful bases</h2>
+            <p>Under the UK GDPR we must have a "lawful basis" for processing your personal information. Our processing
+                and the bases we rely on are:</p>
+            <table class="altura-legal__table">
+                <thead>
+                    <tr><th>What we do</th><th>Why</th><th>Lawful basis</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Receive and respond to your contact-form enquiry; send you an acknowledgement that we have
+                            received it</td>
+                        <td>To answer your question and provide the information or assistance you have asked for</td>
+                        <td><strong>Legitimate interests</strong> (UK GDPR Article 6(1)(f)) — responding to an enquiry
+                            you have chosen to send us. Where your enquiry concerns taking steps towards a possible
+                            contract, Article 6(1)(b) may also apply.</td>
+                    </tr>
+                    <tr>
+                        <td>Keep our website and the enquiry process secure (for example anti-spam and anti-tampering
+                            protections, and security logging)</td>
+                        <td>To protect the website, our systems and your information from misuse</td>
+                        <td><strong>Legitimate interests</strong> (Article 6(1)(f)) — keeping our service secure.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Our legitimate interest is being able to receive and reply to enquiries and to keep the site secure. We
+                have considered your interests and rights and do not believe this processing is intrusive or
+                unexpected. You can object to processing based on legitimate interests (see section 10).</p>
+            <p>Providing your name, email and message is necessary for us to respond; if you do not provide them we will
+                not be able to reply to your enquiry. Providing a phone number and subject is optional.</p>
+
+            <h2>5. Contact form and email communications</h2>
+            <p>When you submit the contact form, your enquiry is sent by email to our business inbox
+                (<a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>) and an automated acknowledgement is sent
+                to the email address you provided. We then use the details you gave us to reply. Your enquiry is
+                <strong>not stored in a website database</strong> — the website does not keep a copy; the information
+                lives in our email mailbox and any reply correspondence.</p>
+
+            <h2>6. Microsoft 365 and Microsoft Graph email processing</h2>
+            <p>Our enquiry emails are sent and received using <strong>Microsoft 365</strong> (Microsoft Exchange
+                Online), and the website sends them through the <strong>Microsoft Graph</strong> email service. Microsoft
+                acts as our <strong>data processor</strong> for this email service and processes the information on our
+                instructions under its data protection terms. Emails are delivered to, and stored in, our Microsoft 365
+                mailbox.</p>
+
+            <h2>7. Website hosting and other third parties</h2>
+            <p>This website is hosted on our behalf by a third-party hosting provider, which processes website data
+                (including server logs) as our processor. We have deliberately kept third-party components to a
+                minimum:</p>
+            <ul>
+                <li>We do <strong>not</strong> use advertising, analytics or tracking technologies.</li>
+                <li>Web fonts are <strong>served from our own website</strong>, so your browser does not contact any
+                    third-party font provider.</li>
+                <li>We do not embed third-party maps, videos or social media content that would set cookies on this
+                    site.</li>
+            </ul>
+            <p>See our <a asp-page="/cookies">Cookie Policy</a> for details of the small number of strictly necessary
+                cookies the site uses.</p>
+
+            <h2>8. Cookies and similar technologies</h2>
+            <p>This website uses only a small number of <strong>strictly necessary</strong> cookies that are required
+                for the contact form and site security. We do not use analytics, advertising or tracking cookies, and
+                because only strictly necessary cookies are used, no cookie consent banner is required. Full details are
+                in our <a asp-page="/cookies">Cookie Policy</a>.</p>
+
+            <h2>9. How long we keep your information</h2>
+            <p>We keep enquiry correspondence only for as long as necessary for the purpose it was provided — to deal
+                with your enquiry and any follow-up — and in line with our retention schedule.</p>
+            <p><em>[Specific retention period(s) for enquiry emails — to be confirmed by Altura.]</em> When information
+                is no longer needed, it is securely deleted. Server security logs kept by our hosting provider are
+                retained only for a short period for security purposes.</p>
+
+            <h2>10. Your data protection rights</h2>
+            <p>Under the UK GDPR you have the following rights in relation to your personal information:</p>
+            <ul>
+                <li><strong>Right to be informed</strong> — to know how we use your information (this policy).</li>
+                <li><strong>Right of access</strong> — to request a copy of the personal information we hold about you.</li>
+                <li><strong>Right to rectification</strong> — to have inaccurate information corrected.</li>
+                <li><strong>Right to erasure</strong> — to ask us to delete your information in certain circumstances.</li>
+                <li><strong>Right to restrict processing</strong> — to ask us to limit how we use your information.</li>
+                <li><strong>Right to object</strong> — to object to processing based on our legitimate interests.</li>
+                <li><strong>Right to data portability</strong> — in certain circumstances, to receive your information
+                    in a reusable format.</li>
+            </ul>
+            <p>To exercise any of these rights, please contact us at
+                <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>. We will respond within one month. There is
+                normally no charge, and we may need to verify your identity before acting on a request.</p>
+
+            <h2>11. Your right to complain to the ICO</h2>
+            <p>If you have a concern about how we have handled your personal information, please contact us first so we
+                can try to put it right. You also have the right to complain to the UK's data protection regulator, the
+                <strong>Information Commissioner's Office (ICO)</strong>:</p>
+            <ul>
+                <li>Website: <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk/make-a-complaint</a></li>
+                <li>Helpline: 0303 123 1113</li>
+                <li>Post: Information Commissioner's Office, Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF</li>
+            </ul>
+
+            <h2>12. International transfers</h2>
+            <p>Our hosting and Microsoft 365 email services may process data on servers located inside or outside the
+                United Kingdom. Where personal information is transferred outside the UK, it is protected by appropriate
+                safeguards recognised under UK data protection law (such as UK "adequacy" regulations or the
+                International Data Transfer Agreement / Addendum), as provided by the relevant provider.
+                <em>[Altura to confirm the data-residency / transfer position offered by its hosting and Microsoft 365
+                plans.]</em></p>
+
+            <h2>13. How we protect your information</h2>
+            <p>We take appropriate technical measures to protect your information, including serving the whole site over
+                an encrypted <strong>HTTPS</strong> connection, protecting the contact form against spam and tampering,
+                limiting repeated submissions, and avoiding storing personal information in application logs. Email is
+                transmitted over Microsoft's secure, authenticated connections.</p>
+
+            <h2>14. Changes to this policy</h2>
+            <p>We may update this policy from time to time to reflect changes to our practices or to the law. Any
+                changes will be published on this page with a revised "last updated" date. This policy was last updated
+                on <strong>@Model.LastUpdated</strong>.</p>
+        </div>
+    </div>
+</section>

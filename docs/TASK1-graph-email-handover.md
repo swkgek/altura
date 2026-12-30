@@ -39,7 +39,7 @@
 
 This confirms, in the live environment, the three items that could not be verified before go-live (see §7): the app pool injects the `Email__…` variables, the plan runs the **.NET 10** runtime, and **outbound HTTPS to Microsoft endpoints** is permitted.
 
-**Post-deployment security housekeeping (29 Dec 2026):** the unused original client secret **"Altura Website Production"** was deleted in Entra; the retained secret is **"Altura Website - Graph Email"** (expires **28 December 2028**). The application pool was recycled after the deletion and a **fresh hosted contact-form submission succeeded** — internal notification and customer acknowledgement both received — confirming production email is unaffected by the clean-up.
+**Post-deployment security housekeeping (30 Dec 2026):** the unused original client secret **"Altura Website Production"** was deleted in Entra; the retained secret is **"Altura Website - Graph Email"** (expires **28 December 2028**). The application pool was recycled after the deletion and a **fresh hosted contact-form submission succeeded** — internal notification and customer acknowledgement both received — confirming production email is unaffected by the clean-up.
 
 **Retained as public-launch checks (client-managed, not blocking this sign-off):** SPF/DKIM/DMARC verification and final contact-form testing on the production **custom domain**.
 
@@ -321,10 +321,10 @@ No code changes were required.
 | Created | 29 December 2026 |
 | **Expires** | **28 December 2028** |
 | **Recommended renewal** | **28 November 2028** (~4 weeks before expiry) |
-| Previous secret | "Altura Website Production" — **deleted 29 December 2026** (was unused) |
+| Previous secret | "Altura Website Production" — **deleted 30 December 2026** (was unused) |
 
 - **Client-secret renewal** — rotate by **28 November 2028** (before the 28 December 2028 expiry), **without downtime**: add a new secret → update `Email__ClientSecret` on SmarterASP.NET → recycle → verify a test enquiry → delete the old secret. Full steps in `docs/graph-email-setup.md` (Part H). If a secret is ever leaked, rotate immediately.
-- **Unused secrets** — ✅ **done:** the original unused secret **"Altura Website Production" was deleted** (29 Dec 2026); only the active **"Altura Website - Graph Email"** remains on the app. The pool was recycled afterwards and a fresh hosted submission confirmed email still works. Going forward, keep only the in-use secret and **never delete the active production secret**.
+- **Unused secrets** — ✅ **done:** the original unused secret **"Altura Website Production" was deleted** (30 Dec 2026); only the active **"Altura Website - Graph Email"** remains on the app. The pool was recycled afterwards and a fresh hosted submission confirmed email still works. Going forward, keep only the in-use secret and **never delete the active production secret**.
 - **Local development** — the temporary local Graph secret has been **removed** (`dotnet user-secrets clear`); local development is back on **File** delivery. No credentials remain on the developer machine.
 - **Email monitoring** — watch application logs for `Microsoft Graph send failed…`; consider an alert. Logs are safe to retain (PII-free).
 - **SPF / DKIM / DMARC** — ensure `alturarisk.co.uk` has aligned SPF, Microsoft 365 **DKIM** signing enabled, and a **DMARC** record, so acknowledgements to external customers are not spam-filtered. (Mail is sent *as* `enquiries@alturarisk.co.uk`, so domain alignment matters.)
@@ -339,7 +339,7 @@ No code changes were required.
 - ✅ App pool injects the `Email__…` env vars — confirmed (Graph authenticated with them).
 - ✅ Merged (PR #2) and deployed (run #4); hosted acceptance passed.
 
-**Security housekeeping — COMPLETED ✅ (29 Dec 2026):**
+**Security housekeeping — COMPLETED ✅ (30 Dec 2026):**
 - ✅ Unused original secret "Altura Website Production" deleted; pool recycled; fresh hosted submission re-verified (§0, §11).
 
 **Remaining — public-launch checks (client-managed, not blocking Task 1 sign-off):**
