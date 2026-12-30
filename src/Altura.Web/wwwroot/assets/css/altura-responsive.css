@@ -401,6 +401,7 @@
 .banner-one__content {
     max-width: 400px;
 }
+.banner-one__content .section-title h1,
 .banner-one__content .section-title h2 {
     font-size: 60px;
 }
@@ -877,6 +878,7 @@
 .banner-one__content {
     max-width: 350px;
 }
+.banner-one__content .section-title h1,
 .banner-one__content .section-title h2 {
     font-size: 49px;
 }
@@ -1423,12 +1425,14 @@
     padding-right: 0px;
     text-align: center;
 }
+.banner-one__content .section-title h1 br,
 .banner-one__content .section-title h2 br{
     display: none;
 }
 .banner-one__big-title{
     display: none;
 }
+.banner-one__content .section-title h1,
 .banner-one__content .section-title h2 {
     font-size: 48px;
 }
@@ -2296,6 +2300,7 @@
     padding: 41px 15px 50px;
 }
 /***Page Header Css***/
+.page-header__inner h1,
 .page-header__inner h2{
     font-size: 45px;
     font-weight: 700;
