@@ -671,25 +671,18 @@ img {
 .altura-map-card .thm-btn { background-color: #fff; color: var(--alt-blue); }
 .altura-map-card .thm-btn::after { background: var(--alt-yellow); }
 .altura-map-card .thm-btn:hover { color: var(--alt-blue-deep); }
-.altura-map-embed { height: 100%; }
-.altura-map-embed iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 360px;
-    border: 0;
-    border-radius: 16px;
-}
 
-@media (max-width: 991px) {
-    .altura-map-embed iframe { min-height: 320px; margin-top: 24px; }
-}
+/* The coverage card is now the only item in its row (the duplicate "Yorkshire, United Kingdom"
+   panel beside it has been removed), so it no longer needs to stretch to match a sibling's height,
+   and its copy is capped for comfortable line length now that the card is wider. */
+.altura-map-card--solo { height: auto; }
+.altura-map-card--solo p { max-width: 70ch; }
+
 @media (max-width: 767px) {
     .contact-box { padding-top: 50px; padding-bottom: 20px; }
     .contact-page { padding: 0 0 50px; }
     .contact-page__inner { padding: 20px 18px 6px; }
     .altura-map-card { padding: 28px 24px; }
-    .altura-map-embed iframe { min-height: 260px; margin-top: 20px; }
     .about-one--about .about-one__right-text { margin-bottom: 18px; }
     .altura-map-row { margin-top: 30px; }
 }
@@ -785,39 +778,11 @@ span.altura-field-error { display: block; color: #c0392b; font-size: 14px; margi
     object-position: center center;
 }
 
-/* --- About page: static, non-tracking location card (replaces the Google Maps iframe) ---------
-   The previous Google Maps <iframe> set Google cookies and transmitted the visitor's IP on page
-   load. This branded card shows the location and links out to Google Maps only when the visitor
-   chooses to click, so the About page sets no third-party cookies. */
-.altura-map-embed--static {
-    min-height: 320px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background-image: linear-gradient(135deg, #0B54CE 0%, #06224F 100%);
-    border-radius: 14px;
-    padding: 40px 30px;
-    color: #ffffff;
-}
-.altura-map-embed__inner { max-width: 440px; }
-.altura-map-embed--static .icon-pin { font-size: 44px; color: #FFC400; display: block; margin-bottom: 14px; }
-.altura-map-embed--static h3 { color: #ffffff; margin: 0 0 10px; font-size: 24px; }
-.altura-map-embed--static p { color: #e6ecf7; margin: 0 0 18px; font-size: 16px; line-height: 1.6; }
-.altura-map-embed__btn {
-    display: inline-block;
-    background: #FFC400;
-    color: #06224F;
-    font-weight: 700;
-    padding: 12px 26px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background .2s ease;
-}
-.altura-map-embed__btn:hover { background: #ffd23f; color: #06224F; }
-.altura-map-embed__btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-.altura-map-embed__note { font-size: 13px; color: #c7d0e0 !important; margin: 4px 0 0 !important; line-height: 1.5; }
+/* --- About page location panel: REMOVED ---------------------------------------------------------
+   The Google Maps <iframe> was replaced during the privacy work with a static, non-tracking
+   ".altura-map-embed--static" panel. That panel duplicated the coverage information already given
+   by .altura-map-card beside it, so it has now been removed from about.cshtml along with all of its
+   styles. The About page still embeds no map and still makes no third-party request. */
 
 /* --- Legal pages (Privacy / Cookie policy): readable, on-brand long-form content --------------- */
 .altura-legal { padding: 70px 0 90px; }
@@ -980,3 +945,60 @@ span.altura-field-error { display: block; color: #c0392b; font-size: 14px; margi
    panels render at well under the 3:1 contrast WCAG 2.4.11 expects.
    See docs/TASK3-seo-accessibility-performance-handover.md ("Deferred: accessibility
    items that require visual change") for the proposed rule, awaiting approval. */
+
+/* =====================================================================
+   "How We Can Help" cards on phones (< 576px): one card per row
+   -----------------------------------------------------------------
+   The two-up grid introduced earlier squeezed each card to 144-191px wide. Once the description
+   panel became permanently visible on touch devices, that narrow column forced the copy to wrap
+   every two or three words, which made the cards disproportionately tall and the section a long
+   scroll. Below 576px each card now takes the full row, so the description reads as normal prose.
+
+   Scoped to max-width 575.98px only. The 576-767px two-up grid, the tablet layout and the desktop
+   layout are all untouched, as are every image, heading, description, colour, font, arrow button
+   and destination link.
+   ===================================================================== */
+@media (max-width: 575.98px) {
+    /* One per row. Overrides the 50% basis set in the <=767px block above. */
+    .feauters-two__content-box .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Consistent gap between cards. */
+    .feauters-two__single { margin-bottom: 24px; }
+    .feauters-two__content-box .row > [class*="col-"]:last-child .feauters-two__single {
+        margin-bottom: 0;
+    }
+
+    /* Proportionate image band for a full-width card. */
+    .feauters-two__single .img-holder .inner img {
+        height: 190px;
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    /* Trim the template's 22px/30px/20px panel padding to a tidier 20px. */
+    .feauters-two__single .overlay .title { padding: 20px; }
+
+    /* Title and description: tighten the inherited 32px body line-height, which was far too loose
+       at this size, without dropping below a comfortable reading rhythm. */
+    .feauters-two__single .overlay .title h3 {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    .feauters-two__single .overlay .title p {
+        font-size: 15px;
+        line-height: 23px;
+        margin-top: 6px;
+    }
+
+    /* The arrow button is absolutely positioned at top:-22px right:25px; keep it clear of the
+       rounded corner now the panel padding is smaller. */
+    .feauters-two__single .overlay .title .btn { right: 20px; }
+
+    /* Close the gap between the section heading and the first card. */
+    .feauters-two .section-title { margin-bottom: 26px; }
+}
