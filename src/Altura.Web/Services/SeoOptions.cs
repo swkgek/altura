@@ -47,6 +47,37 @@ public class SeoOptions
     /// <summary>Registered company name.</summary>
     public string OrganisationName { get; set; } = "Altura Risk & Compliance Ltd";
 
+    /// <summary>
+    /// Companies House registration number. Verified against the public register
+    /// (ALTURA RISK &amp; COMPLIANCE LTD, incorporated 21 December 2026, status Active).
+    /// Required on the website by the Companies (Trading Disclosures) Regulations 2008.
+    /// </summary>
+    public string CompanyNumber { get; set; } = "17646513";
+
+    /// <summary>Place of registration, as disclosed in the footer ("Registered in ...").</summary>
+    public string Jurisdiction { get; set; } = "England and Wales";
+
+    // --- Registered office. This is the statutory correspondence address, NOT a customer-facing
+    // --- or visitor location, and is labelled as such wherever it appears. The Organization
+    // --- structured data is deliberately left as schema.org/Organization (never LocalBusiness) so
+    // --- search engines do not treat it as a place of business.
+
+    public string RegisteredOfficeStreet { get; set; } = "33 Mayfair Mount";
+    public string RegisteredOfficeLocality { get; set; } = "Leeds";
+    public string RegisteredOfficePostalCode { get; set; } = "LS15 8GD";
+    public string RegisteredOfficeCountry { get; set; } = "United Kingdom";
+
+    /// <summary>ISO 3166-1 alpha-2 country code used for structured data.</summary>
+    public string RegisteredOfficeCountryCode { get; set; } = "GB";
+
+    /// <summary>The registered office rendered as a single line for the footer and the privacy policy.</summary>
+    public string RegisteredOfficeOneLine =>
+        string.Join(", ", new[]
+        {
+            RegisteredOfficeStreet, RegisteredOfficeLocality,
+            RegisteredOfficePostalCode, RegisteredOfficeCountry,
+        }.Where(part => !string.IsNullOrWhiteSpace(part)));
+
     /// <summary>Trading / display name used for the site name and social metadata.</summary>
     public string OrganisationShortName { get; set; } = "Altura Risk & Compliance";
 

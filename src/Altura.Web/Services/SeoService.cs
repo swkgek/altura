@@ -85,9 +85,13 @@ public sealed class SeoService : ISeoService
 
         var organisation = new Dictionary<string, object?>
         {
+            // Deliberately "Organization" and NOT "LocalBusiness": the only postal address Altura
+            // has is its registered office, which is not a customer-facing location, and
+            // LocalBusiness would invite search engines to present it as somewhere to visit.
             ["@type"] = "Organization",
             ["@id"] = orgId,
             ["name"] = _options.OrganisationName,
+            ["legalName"] = _options.OrganisationName,
             ["url"] = baseUrl + "/",
             ["logo"] = AbsoluteUrl(_options.LogoPath),
             ["image"] = AbsoluteUrl(_options.LogoPath),
@@ -95,6 +99,24 @@ public sealed class SeoService : ISeoService
             ["email"] = _options.ContactEmail,
             ["telephone"] = telephone,
             ["areaServed"] = _options.AreaServed,
+            // Registered office, flagged as the statutory address via the PostalAddress name.
+            ["address"] = new Dictionary<string, object?>
+            {
+                ["@type"] = "PostalAddress",
+                ["name"] = "Registered office",
+                ["streetAddress"] = _options.RegisteredOfficeStreet,
+                ["addressLocality"] = _options.RegisteredOfficeLocality,
+                ["postalCode"] = _options.RegisteredOfficePostalCode,
+                ["addressCountry"] = _options.RegisteredOfficeCountryCode,
+            },
+            // Companies House number. Schema.org has no dedicated company-number property, so the
+            // generic identifier/PropertyValue pattern is used rather than misusing vatID/taxID.
+            ["identifier"] = new Dictionary<string, object?>
+            {
+                ["@type"] = "PropertyValue",
+                ["name"] = "Companies House company number",
+                ["value"] = _options.CompanyNumber,
+            },
             ["sameAs"] = new[] { "https://www.linkedin.com/company/altura-risk-compliance/" },
             ["contactPoint"] = new Dictionary<string, object?>
             {
