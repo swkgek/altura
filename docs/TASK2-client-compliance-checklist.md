@@ -14,9 +14,12 @@ only you can make** — they are not things the website code can decide.
 > consider taking your own legal/DPO advice if you are unsure.
 
 Each item is marked:
-- 🔴 **Mandatory** — legally required / must be done before public launch.
-- 🟠 **Conditional** — required **if** the situation applies to you.
-- 🟢 **Recommended** — good practice; strongly advised but not strictly a blocker.
+- 🔴 **Mandatory — public-launch blocker.** Legally required; must be resolved before the site is
+  made public. The outstanding 🔴 items are listed together under "Public-launch blockers" at the end
+  of this document.
+- 🟠 **Conditional** — required **if** the situation applies to you (treat as a launch blocker where
+  it applies).
+- 🟢 **Recommended** — good practice; strongly advised but not, on its own, a launch blocker.
 
 ---
 
@@ -128,9 +131,22 @@ Please tell us before adding any of these so we can implement them compliantly.
 
 ---
 
-### Summary of the most urgent items (before public launch)
+### Public-launch blockers (must be resolved before the site goes public)
+
+These are the outstanding 🔴 **Mandatory** items. Until each is confirmed or completed, the privacy
+and cookie pages should **not** be approved for public launch (several still show "[to be confirmed]"
+placeholders that depend on these answers).
+
 1. 🔴 Confirm registered office, company number and place of registration (A1, A2, B).
 2. 🔴 Confirm/complete ICO data protection fee registration and reference (C).
 3. 🔴 Decide enquiry retention period and deletion approach (A4, D1).
 4. 🔴 Be ready for SARs, other rights requests and breach handling (D2–D4).
 5. 🔴 Read and approve the privacy and cookie policies (G).
+
+🟠 **Also treat as a launch blocker if it applies:** confirm the Microsoft 365 and hosting
+(SmarterASP.NET) data processing terms are accepted and on file (E), and confirm your ICO
+registration position (C/A3).
+
+> These items are business and legal decisions that only Altura can make; the website code cannot
+> decide them. The code changes themselves are complete, tested and ready — launch is gated on the
+> items above, not on further development.

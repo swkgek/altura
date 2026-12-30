@@ -123,6 +123,9 @@ wording matters, Altura should confirm with its own adviser.
 - `src/Altura.Web/Pages/cookies.cshtml` (+ `cookies.cshtml.cs`) — Cookie Policy page (`/cookies`).
 - `src/Altura.Web/wwwroot/assets/css/altura-fonts.css` — self-hosted @font-face rules.
 - `src/Altura.Web/wwwroot/assets/fonts/*.woff2` — 13 self-hosted font files (Manrope, DM Sans, Italianno).
+- `src/Altura.Web/wwwroot/assets/fonts/{Manrope,DMSans,Italianno}-OFL.txt` + `README.md` — font
+  licences (all three families are SIL Open Font License 1.1) and a maintainer note. The OFL requires
+  the licence text to be distributed with the fonts; the README also maps each `.woff2` to its family.
 - `docs/TASK2-privacy-gdpr-handover.md` (this document).
 - `docs/TASK2-client-compliance-checklist.md` — the client confirmation checklist.
 
