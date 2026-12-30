@@ -1,4 +1,15 @@
-@* Reusable Altura footer (Home 1 footer-one style). Removed deleted/hidden page links; address set to Yorkshire. *@
+@* Reusable Altura footer (Home 1 footer-one style). Removed deleted/hidden page links; address set to Yorkshire.
+
+   The bottom bar carries the company trading disclosures required of a limited company's website by
+   the Companies (Trading Disclosures) Regulations 2008: registered name, place of registration,
+   registered number and registered office. The registered office is labelled as such and marked
+   "not a visitor address" — the customer-facing coverage statement stays "Yorkshire, United
+   Kingdom" in the contact column above. Values come from the Seo configuration section so the
+   footer, the privacy policy and the structured data cannot drift apart. *@
+@inject Microsoft.Extensions.Options.IOptions<Altura.Web.Services.SeoOptions> SeoOptions
+@{
+    var company = SeoOptions.Value;
+}
 <footer class="footer-one">
     <div class="container">
         <div class="footer-one__top">
@@ -91,7 +102,9 @@
         <div class="container">
             <div class="footer-one__bottom-inner">
                 <div class="footer-one__bottom-text text-center">
-                    <p>&copy;@DateTime.Now.Year <a href="/">Altura Risk &amp; Compliance Ltd</a>. All Rights Reserved.</p>
+                    <p>&copy;@DateTime.Now.Year <a href="/">@company.OrganisationName</a>. All Rights Reserved.</p>
+                    <p class="altura-footer-legal">Registered in @company.Jurisdiction, company number @company.CompanyNumber.
+                        Registered office: @company.RegisteredOfficeOneLine (not a visitor address).</p>
                     <p class="altura-footer-legal"><a href="/privacy">Privacy Policy</a> <span aria-hidden="true">&middot;</span> <a href="/cookies">Cookie Policy</a></p>
                 </div>
             </div>
