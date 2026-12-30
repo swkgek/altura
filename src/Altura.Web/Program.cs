@@ -11,6 +11,13 @@ using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Don't advertise the server software. Under IIS in-process hosting (the production setup) the
+// "Server" header is IIS's own and this has no effect — that one is removed in the hosting panel
+// (see docs/TASK5-launch-handover.md) because the web.config switch for it is usually locked on
+// shared hosting. This line covers the Kestrel-direct case, so the header never reappears if the
+// hosting model ever changes.
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+
 // ---------------------------------------------------------------------------
 // Optional database + Identity — feature flag "Features:Database".
 //
