@@ -6,7 +6,8 @@
 **Status:** ✅ **LIVE IN PRODUCTION.** Merged to `main` (PR #2), deployed, and verified on the hosted site with Graph delivery enabled. Local development has been restored to File delivery.
 **Production:** merged to `main` → **commit `6f7acca`**; GitHub Actions deployment **#4** succeeded (1 min 37 s); SmarterASP.NET env vars set; `Email__DeliveryMethod` = `Graph`; app pool recycled.
 **Deployed site:** https://alturarisk-001-site1.htempurl.com/contact
-**Date:** 29 December 2026 (updated with production deployment & acceptance results)
+**Security housekeeping:** unused secret "Altura Website Production" deleted; active secret "Altura Website - Graph Email" retained (expires 28 Dec 2028; renew by 28 Nov 2028); pool recycled and a fresh hosted submission re-verified.
+**Date:** 29 December 2026 (updated with production deployment, acceptance & final security housekeeping)
 
 > This report is the technical handover for the Microsoft Graph contact-form email integration. It documents what was built, how it was tested, the completed production deployment and hosted acceptance, and the remaining public-launch checks the client is handling (SPF/DKIM/DMARC and final testing on the custom domain).
 
@@ -37,6 +38,8 @@
 | Email branding & formatting | ✅ accepted |
 
 This confirms, in the live environment, the three items that could not be verified before go-live (see §7): the app pool injects the `Email__…` variables, the plan runs the **.NET 10** runtime, and **outbound HTTPS to Microsoft endpoints** is permitted.
+
+**Post-deployment security housekeeping (29 Dec 2026):** the unused original client secret **"Altura Website Production"** was deleted in Entra; the retained secret is **"Altura Website - Graph Email"** (expires **28 December 2028**). The application pool was recycled after the deletion and a **fresh hosted contact-form submission succeeded** — internal notification and customer acknowledgement both received — confirming production email is unaffected by the clean-up.
 
 **Retained as public-launch checks (client-managed, not blocking this sign-off):** SPF/DKIM/DMARC verification and final contact-form testing on the production **custom domain**.
 
@@ -170,7 +173,7 @@ No additional administrator permissions were required, and none were added beyon
 - **Validation** — data-annotation rules (`Required`, `EmailAddress`, `Phone`, `StringLength`), a **honeypot** hidden field (bot submissions are silently discarded), and an **anti-forgery token** on every POST.
 - **Error handling** — per-send **30s timeout**; `GraphMailDelivery` catches and rethrows after logging; `EnquiryMailer` treats the internal notification as mandatory and the acknowledgement as best-effort; `ContactModel` catches any failure and shows a friendly "couldn't send — email/call us" message, **never a false success**; `Disabled` mode uses a no-op provider that shows the alternative-contact notice.
 - **Logging / privacy** — **no customer PII in logs**. Delivery and mailer logs record only the **business sender mailbox** (or, for File mode, the output folder) — never the recipient address, subject, message body, or any credential. Verified live (a test with `secret.customer@…` / `CONFIDENTIAL SUBJECT` / `private body text` logged none of them). No customer data is persisted (the database is off).
-- **Mailbox restriction** — enforced by Exchange RBAC at the actual Graph send: attempting to send as a different mailbox is refused by Microsoft 365 (see §5).
+- **Mailbox restriction** — enforced by Exchange RBAC at the actual Graph send: attempting to send as a different mailbox is refused by Microsoft 365. This was verified **locally against the real Microsoft 365 tenant** (§5.2), not from the hosted site — it is a tenant-level control that applies identically in production.
 
 ---
 
@@ -201,6 +204,8 @@ No additional administrator permissions were required, and none were added beyon
 | **Out-of-scope mailbox** (sender forced to `jen@`) | ✅ Graph returned **"Access is denied"** → graceful error, **no email**, no false success |
 | Graceful failure on a bad secret (`AADSTS7000215`) | ✅ friendly error, no false success, **no secret in logs** |
 | Logs during live sends | ✅ PII-free (sender mailbox only) |
+
+> **Scope note:** the out-of-scope mailbox test was performed **locally against the real Microsoft 365 tenant** (by temporarily pointing the sender at `jen@`), **not** from the hosted website. The restriction is enforced by Exchange Online RBAC at the tenant level, so it applies identically to the production app and was deliberately not repeated from the hosted site (which only ever sends as the in-scope `enquiries@` mailbox).
 
 ### 5.3 Completed — manual inbox verification (confirmed by the business)
 | Check | Result |
@@ -312,13 +317,14 @@ No code changes were required.
 | Field | Value |
 |---|---|
 | Entra app | "Altura Website – Email Integration" (`4481398b-f600-4f40-9a05-5532d968c45c`) |
-| Secret in use | the client-secret **Value** created 29 Dec 2026 during go-live (40-char value; set in the SmarterASP.NET `Email__ClientSecret` env var) |
+| Secret in use | **"Altura Website - Graph Email"** — created 29 Dec 2026 during go-live; set in the SmarterASP.NET `Email__ClientSecret` env var |
 | Created | 29 December 2026 |
-| **Expires** | **«record from Entra → Certificates & secrets → the active secret's _Expires_ date»** (12–24 months from creation) |
-| Renewal reminder | diarise **~4 weeks before expiry** |
+| **Expires** | **28 December 2028** |
+| **Recommended renewal** | **28 November 2028** (~4 weeks before expiry) |
+| Previous secret | "Altura Website Production" — **deleted 29 December 2026** (was unused) |
 
-- **Client-secret renewal** — before the expiry above, **rotate without downtime**: add a new secret → update `Email__ClientSecret` on SmarterASP.NET → recycle → verify a test enquiry → delete the old secret. Full steps in `docs/graph-email-setup.md` (Part H). If a secret is ever leaked, rotate immediately.
-- **Unused secrets** — delete every client secret on the app **except the one in use** (the 29 Dec 2026 Value above). The original secret from the initial app registration is now unused and should be removed. **Never delete the active production secret.**
+- **Client-secret renewal** — rotate by **28 November 2028** (before the 28 December 2028 expiry), **without downtime**: add a new secret → update `Email__ClientSecret` on SmarterASP.NET → recycle → verify a test enquiry → delete the old secret. Full steps in `docs/graph-email-setup.md` (Part H). If a secret is ever leaked, rotate immediately.
+- **Unused secrets** — ✅ **done:** the original unused secret **"Altura Website Production" was deleted** (29 Dec 2026); only the active **"Altura Website - Graph Email"** remains on the app. The pool was recycled afterwards and a fresh hosted submission confirmed email still works. Going forward, keep only the in-use secret and **never delete the active production secret**.
 - **Local development** — the temporary local Graph secret has been **removed** (`dotnet user-secrets clear`); local development is back on **File** delivery. No credentials remain on the developer machine.
 - **Email monitoring** — watch application logs for `Microsoft Graph send failed…`; consider an alert. Logs are safe to retain (PII-free).
 - **SPF / DKIM / DMARC** — ensure `alturarisk.co.uk` has aligned SPF, Microsoft 365 **DKIM** signing enabled, and a **DMARC** record, so acknowledgements to external customers are not spam-filtered. (Mail is sent *as* `enquiries@alturarisk.co.uk`, so domain alignment matters.)
@@ -333,10 +339,12 @@ No code changes were required.
 - ✅ App pool injects the `Email__…` env vars — confirmed (Graph authenticated with them).
 - ✅ Merged (PR #2) and deployed (run #4); hosted acceptance passed.
 
+**Security housekeeping — COMPLETED ✅ (29 Dec 2026):**
+- ✅ Unused original secret "Altura Website Production" deleted; pool recycled; fresh hosted submission re-verified (§0, §11).
+
 **Remaining — public-launch checks (client-managed, not blocking Task 1 sign-off):**
 - **SPF/DKIM/DMARC** alignment for `alturarisk.co.uk` (reliable external deliverability).
 - Final contact-form test on the production **custom domain**.
-- Remove the unused original Entra client secret (§11).
 
 **Optional / future enhancements (not required for Task 1):**
 - Email **logo/brand image** (currently text wordmark — accepted as-is).
@@ -348,12 +356,12 @@ No code changes were required.
 
 ## 13. Final readiness assessment
 
-**Task 1 is complete and deployed to production.** The build is clean (Debug + Release); the full contact-form regression passed; the Microsoft Graph integration was verified end-to-end both locally and **on the live hosted site**; credentials are handled securely and logs are PII-free. Production acceptance (§0) passed in full: the hosted form submits, both emails are delivered, both Reply-To addresses are correct, out-of-scope mailboxes are denied, and branding is accepted.
+**Task 1 is complete and deployed to production.** The build is clean (Debug + Release); the full contact-form regression passed; the Microsoft Graph integration was verified end-to-end both locally and **on the live hosted site**; credentials are handled securely and logs are PII-free. Production acceptance (§0) passed in full: the hosted form submits, both emails are delivered, both Reply-To addresses are correct, and branding is accepted. The out-of-scope mailbox denial was verified **locally against the real tenant** (§5.2) — a tenant-level RBAC control that applies identically in production.
 
-**Remaining before public launch (client-managed, not blocking this sign-off):** SPF/DKIM/DMARC alignment and a final contact-form test on the production custom domain (§5.5), plus removing the unused original Entra secret (§11). These do not affect the deployed functionality.
+**Remaining before public launch (client-managed, not blocking this sign-off):** SPF/DKIM/DMARC alignment and a final contact-form test on the production custom domain (§5.5). The unused original Entra secret has since been removed, and the active secret ("Altura Website - Graph Email") expires 28 Dec 2028 (§11). These do not affect the deployed functionality.
 
 **Assessment: Task 1 is functionally delivered and operating in production.** The recommended follow-ups are the public-launch DNS checks and the secret clean-up above. Rollback, if ever needed, is a single environment-variable change (§10).
 
 ---
 
-*Updated 29 December 2026 to record the completed production deployment (commit `6f7acca`, GitHub Actions run #4) and hosted acceptance. Microsoft Graph email delivery is live in production; the remaining public-launch items (SPF/DKIM/DMARC, custom-domain test, unused-secret removal) are client-managed and do not affect the deployed functionality.*
+*Updated 29 December 2026 to record the completed production deployment (commit `6f7acca`, GitHub Actions run #4), hosted acceptance, and final security housekeeping (unused secret "Altura Website Production" deleted; active secret "Altura Website - Graph Email" retained, expires 28 Dec 2028). Microsoft Graph email delivery is live in production; the remaining public-launch items (SPF/DKIM/DMARC and the custom-domain test) are client-managed and do not affect the deployed functionality.*
