@@ -114,12 +114,14 @@ Please work through these. Items 1–3 are your decisions; the rest are actions 
 - [ ] **6. Turn on auto-renew** for the domain and diarise the hosting renewal (section 5).
 - [ ] **7. Check the website on your own phone and tablet** and tell us if anything looks wrong. Some mobile layout corrections were made in the previous phase and have not yet been checked on a real handset.
 
-### Technical actions at launch (we will carry these out)
-- [ ] **8.** Point the domain at the website and enable the security certificate.
-- [ ] **9.** Add the email security records (SPF, DKIM, DMARC) so enquiry acknowledgements are not treated as spam.
-- [ ] **10.** Switch on live enquiry email delivery.
-- [ ] **11.** Make the site visible to search engines and register it with Google Search Console.
-- [ ] **12.** Send a final test enquiry end to end.
+### Technical actions at launch — all now COMPLETE
+- [x] **8.** Point the domain at the website and enable the security certificate. — **Done. The site is live at https://alturarisk.co.uk.**
+- [x] **9.** Add the email security records (SPF, DKIM, DMARC) so enquiry acknowledgements are not treated as spam. — **Done. All three verified in DNS; DKIM shows Valid in Microsoft 365.**
+- [x] **10.** Switch on live enquiry email delivery. — **Done and tested. A test enquiry produced both the notification and the acknowledgement.**
+- [x] **11.** Make the site visible to search engines and register it with Google Search Console. — **Done. Sitemap submitted with 10 pages; home page indexing requested.**
+- [x] **12.** Send a final test enquiry end to end. — **Done.** You will see one message titled "LAUNCH TEST 2026-12-30 13:14" in the enquiries mailbox; it can be deleted.
+
+See **`TASK5-launch-handover.md`** for the post-launch verification results and what is still outstanding.
 
 ### One thing to be aware of
 - [ ] **13. Accessibility.** The site works with a keyboard and a screen reader, but some body text and link colours fall slightly short of the recommended contrast standard (WCAG 2.1 AA), and the keyboard "where am I" highlight is hard to see on the dark sections. Fixing these means small changes to the brand colours and text styling, which we did not make without your approval. The specific colours and the smallest changes that would fix them are listed in the technical handover. This is a recommendation, not a legal barrier for a business of this size, but it is worth deciding on.

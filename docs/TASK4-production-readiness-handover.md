@@ -4,9 +4,11 @@
 **Project:** Altura Risk & Compliance Ltd — marketing website (ASP.NET Core, .NET 10, Razor Pages)
 **Branch:** `feature/final-production-readiness` (off `main` @ `364b347`)
 **Date:** 30 December 2026
-**Status:** Implemented, Release build and publish clean, 70/70 targeted checks pass. **Not merged, not deployed, indexing not enabled.**
+**Status:** Merged to `main` and **deployed. The site is live at https://alturarisk.co.uk.**
 
-Earlier phases: `TASK1-graph-email-handover.md` (email), `TASK2-privacy-gdpr-handover.md` (privacy/cookies), `TASK3-seo-accessibility-performance-handover.md` (SEO, accessibility, performance, mobile). This document covers only what changed in this final phase.
+Earlier phases: `TASK1-graph-email-handover.md` (email), `TASK2-privacy-gdpr-handover.md` (privacy/cookies), `TASK3-seo-accessibility-performance-handover.md` (SEO, accessibility, performance, mobile). This document covers only what changed in this phase.
+
+> **Superseded in part.** The domain, email-authentication and indexing steps described in §5, §6 and §7 below have since been carried out, and the launch blockers in §8 have been reduced. See **`TASK5-launch-handover.md`** for the verified post-launch position and the current outstanding list. The sections below are retained as the record of what was required at the time.
 
 ---
 
@@ -65,7 +67,7 @@ No analytics or advertising tracking at launch, and strictly necessary cookies o
 | Setting | Before | After |
 |---|---|---|
 | `AllowedHosts` | `*` | `alturarisk.co.uk;www.alturarisk.co.uk;alturarisk-001-site1.htempurl.com` |
-| `Seo:AllowIndexing` | (inherited `false`) | explicit `false` |
+| `Seo:AllowIndexing` | (inherited `false`) | explicit `false` — **since changed to `true` at launch; see TASK5 §3.3** |
 | `Features:Database` | `false` | `false` (unchanged) |
 | `Email:DeliveryMethod` | `Disabled` | `Disabled` (unchanged) |
 
@@ -175,6 +177,10 @@ Indexing stays blocked on the temporary host even after the switch is flipped, b
 ---
 
 ## 8. Remaining launch blockers
+
+> **Historical.** Items 5–8 have since been completed at launch (email delivery enabled and verified;
+> domain, DNS and TLS live; SPF, DKIM and DMARC in place; indexing enabled and the sitemap
+> submitted). The current outstanding list is in **`TASK5-launch-handover.md` §8**.
 
 | # | Blocker | Owner |
 |---|---|---|
