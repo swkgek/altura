@@ -1,6 +1,7 @@
 @page
 @{
-    ViewData["Title"] = "error Page | Altura Risk & Compliance";
+    ViewData["Title"] = "Page Not Found | Altura Risk & Compliance";
+    ViewData["MetaDescription"] = "Sorry, the page you were looking for could not be found. Return to the Altura Risk & Compliance homepage or use the menu to find what you need.";
 }
 
 <!--Page Header Start-->
@@ -8,7 +9,7 @@
             style="background-image: url(/assets/images/backgrounds/page-header-bg.jpg);">
             <div class="container">
                 <div class="page-header__inner clearfix">
-                    <h2 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">404</h2>
+                    <h1 class="wow slideInDown animated" data-wow-delay="0.3s" data-wow-duration="1500ms">404</h1>
                     <ul class="thm-breadcrumb list-unstyled wow slideInUp animated" data-wow-delay="0.3s"
                         data-wow-duration="1500ms">
                         <li><a href="/">Home</a></li>
@@ -35,8 +36,8 @@
                                 <h2>OPPS!</h2>
                                 <h3>This Page Are Can’t Be Found</h3>
                                 <div class="error-page__btn">
-                                    <span class="thm-btn">Go To Home<i class="fa fa-angle-double-right"
-                                            aria-hidden="true"></i></span>
+                                    <a href="/" class="thm-btn">Go To Home<i class="fa fa-angle-double-right"
+                                            aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -60,12 +61,13 @@
                                     <img src="/assets/images/icon/features-v1-icon1.png" alt="" />
                                 </div>
                                 <div class="features-one__single-left-text">
-                                    <h4><a href="#">Guide to Becoming a Digital<br>First Organization</a></h4>
+                                    <h4><a href="/">Guide to Becoming a Digital<br>First Organization</a></h4>
                                 </div>
                             </div>
                             <div class="features-one__single-right">
                                 <div class="features-one__single-right-btn">
-                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    @* Decorative duplicate of the titled link beside it. *@
+                                    <a href="/" aria-hidden="true" tabindex="-1"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -80,12 +82,13 @@
                                     <img src="/assets/images/icon/features-v1-icon2.png" alt="" />
                                 </div>
                                 <div class="features-one__single-left-text">
-                                    <h4><a href="#">We’re Committed to Creating<br>Change That Matters</a></h4>
+                                    <h4><a href="/">We’re Committed to Creating<br>Change That Matters</a></h4>
                                 </div>
                             </div>
                             <div class="features-one__single-right">
                                 <div class="features-one__single-right-btn">
-                                    <a href="#"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+                                    @* Decorative duplicate of the titled link beside it. *@
+                                    <a href="/" aria-hidden="true" tabindex="-1"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>

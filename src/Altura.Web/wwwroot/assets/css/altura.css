@@ -2518,6 +2518,7 @@ ul {
     margin-bottom: 28px;
 }
 
+.banner-one__content .section-title h1,
 .banner-one__content .section-title h2 {
     font-size: 80px;
     line-height: 1.1em;
@@ -2690,6 +2691,7 @@ ul {
     z-index: 3;
 }
 
+.page-header__inner h1,
 .page-header__inner h2 {
     font-size: 80px;
     color: #ffffff;

@@ -13,7 +13,11 @@
                                 </a>
                             </div>
                         </div>
-                        <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+                        @* Accessible name + state for the off-canvas menu trigger. aria-expanded is kept
+                           in step with the panel by altura.js; the icon itself is decorative. *@
+                        <a href="#" class="mobile-nav__toggler" role="button" aria-label="Open navigation menu"
+                           aria-controls="mobile-nav" aria-expanded="false"><i class="fa fa-bars"
+                                                                               aria-hidden="true"></i></a>
 
                         <div class="middle">
                             <ul class="main-menu__list">

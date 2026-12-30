@@ -158,6 +158,7 @@ a:hover { color: var(--alt-yellow-dark); }
    Trim the template's large section paddings (some 120px, footer 200px) so
    scrolling feels premium rather than empty, while keeping a comfortable gap. */
 @media (max-width: 767px) {
+    .banner-one__content .section-title h1,
     .banner-one__content .section-title h2 { font-size: 36px; }
     .main-header--one .logo-box1 { padding-left: 20px; }
 
@@ -473,6 +474,10 @@ img {
     color: #44474d;
     margin-bottom: 26px;
 }
+/* h2 and h3 share one style here: the article body headings are <h2> (so the document runs
+   h1 -> h2 without skipping a level) while the closing CTA heading remains an <h3>. Both must
+   render identically to the original h3 treatment. */
+.altura-article h2,
 .altura-article h3 {
     font-size: 22px;
     font-weight: 800;
@@ -493,6 +498,7 @@ img {
     .altura-article { padding: 50px 0; }
     .altura-article__title { font-size: 27px; }
     .altura-article__lead { font-size: 17px; }
+    .altura-article h2,
     .altura-article h3 { font-size: 20px; }
     .altura-article__cta { padding: 28px 22px; }
 }
@@ -848,3 +854,129 @@ span.altura-field-error { display: block; color: #c0392b; font-size: 14px; margi
 .altura-form-privacy { font-size: 14px; line-height: 1.6; color: #5f636b; margin: 4px 0 18px; }
 .altura-form-privacy a { color: #0B54CE; text-decoration: underline; }
 .altura-form-privacy a:hover { color: #06224F; }
+
+/* =====================================================================
+   ACCESSIBILITY + MOBILE DEFECT FIXES
+   Appended last on purpose: several rules below correct earlier Altura rules
+   that were being overridden by later same-specificity rules in this file.
+   Nothing here changes a font, colour or desktop measurement.
+   ===================================================================== */
+
+/* --- Keyboard skip link (WCAG 2.4.1) -------------------------------------------
+   Off-screen and zero-size until focused, so it is invisible to pointer users and
+   takes no layout space; on keyboard focus it drops in over the sticky header. */
+.altura-skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    z-index: 2000;
+}
+.altura-skip-link:focus,
+.altura-skip-link:focus-visible {
+    width: auto;
+    height: auto;
+    clip: auto;
+    overflow: visible;
+    margin: 8px;
+    padding: 12px 20px;
+    background: var(--alt-blue-deep);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    outline: 3px solid var(--alt-yellow);
+    outline-offset: 2px;
+}
+
+/* The <main> landmark is focused programmatically by the skip link; never show a ring for it. */
+#main-content:focus { outline: none; }
+
+/* --- Mobile menu close control is now a real <button> --------------------------
+   Zero out the user-agent button chrome so it renders exactly as the previous
+   <span> did (size, radius, background and colour all come from the rule above). */
+.mobile-nav__close {
+    padding: 0;
+    border: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    line-height: 1;
+}
+
+/* --- Header: right-align the menu toggler below the desktop breakpoint ----------
+   DEFECT: .main-menu__inner is a space-between flex row and the toggler is its
+   second child, so between 768px and 1199px (where the desktop menu list is hidden
+   but the phone-number block is not) the hamburger was stranded mid-bar — measured
+   at x=255 of 768. Making it the last flex item puts it hard right at every width
+   below 1200px. At <=767px the result is identical to before (only the logo and the
+   toggler are visible), and at >=1200px the toggler is display:none. */
+@media (max-width: 1199px) {
+    .main-header--one .main-menu .mobile-nav__toggler { order: 1; }
+    /* The template only sets this inset at <=767px, so between 768px and 1199px the toggler would
+       otherwise sit hard against the viewport edge. Same 20px as the phone layout. */
+    .main-header--one .main-header-one__bottom-inner { padding-right: 20px; }
+}
+
+/* --- Header: vertical breathing room on phones ---------------------------------
+   DEFECT: at <=767px the bar collapsed to exactly the 60px logo height, so the logo
+   sat flush against the top edge and the 1px bottom rule with no padding at all
+   (tablet/desktop give it 20px). Restore a proportional inset. */
+@media (max-width: 767px) {
+    .main-header--one .main-header-one__bottom { padding: 10px 0; }
+}
+
+/* --- "How We Can Help" cards: restore the intended mobile image height ----------
+   DEFECT: the phone override (130px, set in the mobile polish block above) was dead
+   because the later uniform-grid rule re-declared the same selector at the same
+   specificity with 260px. On a 144px-wide card that produced a 260px-tall portrait
+   crop and an unnecessarily long scroll. Re-stated here so the mobile value wins. */
+@media (max-width: 767px) {
+    .feauters-two__single .img-holder .inner img {
+        height: 130px;
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+
+/* --- "How We Can Help" cards: the description panel is permanent on touch --------
+   DEFECT: the card hides its title and slides the description panel up on :hover.
+   A hover-less device can never settle into that state deliberately — touch browsers
+   apply :hover on tap and keep it applied — so on a phone the description was either
+   unreachable or, once tapped, shown as an absolutely-positioned panel measured at
+   333-555px tall anchored to the bottom of a 225px card, covering the photo and
+   spilling out of the card.
+
+   Fix: where there is no hover, the panel stops being a hover reveal and simply
+   becomes the card body, laid out in normal flow under the photo. Its own styling is
+   untouched (same white panel, radius, shadow, padding, type and blue arrow button),
+   so the description is permanently readable and the overflow cannot occur. The
+   .title-holder above it is hidden because the panel repeats the same title and link
+   verbatim, which would otherwise show and announce the title twice.
+
+   Devices that do have a hover-capable pointer keep the original reveal exactly. */
+@media (hover: none) {
+    .feauters-two__single .title-holder { display: none; }
+
+    .feauters-two__single .overlay,
+    .feauters-two__single:hover .overlay {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+    }
+}
+
+/* --- Site-wide keyboard focus ring: NOT APPLIED -------------------------------
+   A site-wide a:focus-visible / button:focus-visible brand ring was drafted here and
+   deliberately REMOVED: it is a styling addition outside the approved visual design.
+   Links and buttons outside the contact form therefore still rely on the browser's
+   default focus indicator, which the dark page-header, navy CTA and navy off-canvas
+   panels render at well under the 3:1 contrast WCAG 2.4.11 expects.
+   See docs/TASK3-seo-accessibility-performance-handover.md ("Deferred: accessibility
+   items that require visual change") for the proposed rule, awaiting approval. */

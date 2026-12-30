@@ -1,17 +1,53 @@
 ﻿@*
     Shared layout. Nav + footer are rendered here once (reused on every page);
     each page's content is injected by @RenderBody() between them.
+
+    SEO metadata (title, description, canonical, robots, Open Graph / Twitter) is produced by
+    ISeoService from per-page ViewData. Canonical/social URLs come from the configured production
+    domain, never the request host; robots stays "noindex" until launch (see SeoOptions).
 *@
+@inject Altura.Web.Services.ISeoService Seo
+@{
+    var seo = Seo.BuildForCurrentRequest(
+        Context,
+        ViewData["Title"] as string,
+        ViewData["MetaDescription"] as string,
+        ViewData["OgImage"] as string,
+        ViewData["OgType"] as string);
+}
 <!DOCTYPE html>
 <html lang="en-GB">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
-    <meta name="description" content="@(ViewData["MetaDescription"] ?? "Altura Risk & Compliance — practical health, safety, risk and compliance consultancy in Yorkshire and across the UK.")" />
+
+    <title>@seo.Title</title>
+    <meta name="description" content="@seo.Description" />
+    <meta name="robots" content="@seo.Robots" />
+    <link rel="canonical" href="@seo.CanonicalUrl" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="@seo.OgType" />
+    <meta property="og:site_name" content="@seo.SiteName" />
+    <meta property="og:title" content="@seo.Title" />
+    <meta property="og:description" content="@seo.Description" />
+    <meta property="og:url" content="@seo.OgUrl" />
+    <meta property="og:image" content="@seo.ImageUrl" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@seo.Title" />
+    <meta name="twitter:description" content="@seo.Description" />
+    <meta name="twitter:image" content="@seo.ImageUrl" />
+
+    <!-- Structured data (Schema.org JSON-LD) — confirmed organisation facts only.
+         The whole element is written raw because Razor HTML-encodes the "+" in the type attribute
+         ("application/ld&#x2B;json"); the JSON itself is already escaped by System.Text.Json's
+         default encoder (which escapes <, > and &), so it cannot break out of the script element. -->
+    @Html.Raw("<script type=\"application/ld+json\">" + seo.StructuredDataJson + "</script>")
 
     <!-- favicons -->
+    <link rel="icon" href="~/assets/images/favicons/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="~/assets/images/favicons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="~/assets/images/favicons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="~/assets/images/favicons/favicon-16x16.png" />
@@ -54,17 +90,25 @@
         <div class="preloader__spinner" role="status" aria-label="Loading"></div>
     </div>
 
+    @* Keyboard skip link: visually hidden until it receives focus, so the page's appearance is
+       unchanged for pointer users while keyboard users can jump past the header nav (WCAG 2.4.1). *@
+    <a href="#main-content" class="altura-skip-link">Skip to main content</a>
+
     <div class="page-wrapper">
         <partial name="_Header" />
 
-        @RenderBody()
+        @* <main> landmark so assistive technology can jump straight to the page content. *@
+        <main id="main-content" tabindex="-1">
+            @RenderBody()
+        </main>
 
         <partial name="_Footer" />
     </div>
 
     <partial name="_MobileNav" />
 
-    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top" aria-label="Back to top"><i
+            class="fa fa-angle-up" aria-hidden="true"></i></a>
 
     <!-- template js -->
     <script src="~/assets/vendors/jquery/jquery-3.5.1.min.js"></script>

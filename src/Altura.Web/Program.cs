@@ -3,7 +3,10 @@ using Altura.Web.Models;
 using Altura.Web.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Net.Http.Headers;
+using System.IO.Compression;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -78,6 +81,36 @@ builder.Services.AddRateLimiter(options =>
 
 builder.Services.AddRazorPages();
 
+// Response compression. The template ships ~710 KB of CSS and ~670 KB of JS on every page, none of
+// which was being compressed, so this is the single biggest non-image win available.
+//
+// EnableForHttps is deliberately ON. The usual caution is the BREACH attack, which needs (a) a
+// secret in the response, (b) attacker-controlled input reflected into that same response and
+// (c) observable response sizes. The only secret served here is the contact form's anti-forgery
+// token, and the page that carries it (GET /contact) reflects no caller-supplied input — the form
+// POST redirects before re-rendering (Post-Redirect-Get). There is no authenticated session and no
+// state-changing action beyond sending a rate-limited enquiry email, so condition (b) does not hold.
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.Providers.Add<BrotliCompressionProvider>();
+    options.Providers.Add<GzipCompressionProvider>();
+    options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[]
+    {
+        "application/xml",            // sitemap.xml
+        "application/manifest+json",  // site.webmanifest
+        "image/svg+xml",              // the Altura logo marks
+        "application/ld+json",
+    });
+});
+builder.Services.Configure<BrotliCompressionProviderOptions>(o => o.Level = CompressionLevel.Optimal);
+builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = CompressionLevel.Optimal);
+
+// SEO / indexing. Canonical URLs and the indexing decision are centralised here so they are
+// config-driven (production domain + a launch switch) and never derived from untrusted request headers.
+builder.Services.Configure<SeoOptions>(builder.Configuration.GetSection(SeoOptions.SectionName));
+builder.Services.AddSingleton<ISeoService, SeoService>();
+
 // Contact-form email. Delivery is swappable via Email:DeliveryMethod ("File" | "Smtp" | "Graph" |
 // "Disabled") so the provider can change WITHOUT touching the form. Secrets (the SMTP password and
 // the Graph client secret) come from user-secrets / environment variables — never committed.
@@ -112,6 +145,23 @@ var app = builder.Build();
 // ---------------------------------------------------------------------------
 // HTTP request pipeline.
 // ---------------------------------------------------------------------------
+
+// Indexing control (every environment, every response). Until launch — and always on non-production
+// environments or the temporary hosting domain — emit "X-Robots-Tag: noindex, nofollow" so the site
+// cannot be indexed even for responses that carry no robots <meta> (static assets, redirects, errors).
+// This deliberately does NOT rely on robots.txt alone. The decision is centralised in ISeoService and
+// is driven by config (Seo:AllowIndexing + Seo:IndexableHosts), never by untrusted request headers.
+app.Use(async (context, next) =>
+{
+    var seo = context.RequestServices.GetRequiredService<ISeoService>();
+    if (!seo.IsIndexingEnabled(context))
+    {
+        context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    }
+
+    await next();
+});
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -141,7 +191,31 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+
+// Must run before UseStaticFiles so the template's CSS/JS are compressed too.
+app.UseResponseCompression();
+
+// Static assets with explicit caching. Nothing under wwwroot was sending Cache-Control at all, so
+// every repeat visit re-downloaded the whole template. Files requested with the cache-busting
+// version query that asp-append-version adds (the Altura CSS/JS) can be cached indefinitely because
+// the URL changes whenever the file does; everything else (vendor bundles, images, fonts) gets a
+// one-week cache so an asset swap is picked up quickly. Development is left uncached so edits show
+// up immediately.
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        if (app.Environment.IsDevelopment())
+        {
+            return;
+        }
+
+        var fingerprinted = ctx.Context.Request.Query.ContainsKey("v");
+        ctx.Context.Response.Headers[HeaderNames.CacheControl] = fingerprinted
+            ? "public,max-age=31536000,immutable"
+            : "public,max-age=604800";
+    }
+});
 
 // Guard: keep unfinished template pages out of the public site (always), and block the
 // admin / Identity surface whenever the database is disabled. Returns 404 so the content
@@ -181,5 +255,9 @@ if (databaseEnabled)
 }
 
 app.MapRazorPages();
+
+// Dynamic, config-driven robots.txt + sitemap.xml (see SeoEndpoints). Kept out of the blocked-path
+// guard above because neither path matches a blocked segment.
+app.MapSeoEndpoints();
 
 app.Run();

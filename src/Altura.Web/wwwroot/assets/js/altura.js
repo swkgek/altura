@@ -966,3 +966,48 @@
 
 
 })(jQuery);
+
+/* ---------------------------------------------------------------------------
+   Altura accessibility additions (appended — no template behaviour is changed).
+
+   1. Keeps the header toggler's aria-expanded in step with the off-canvas panel,
+      so screen-reader users are told whether the menu is open or closed.
+   2. Closes the panel on Escape and returns focus to the toggler, so a keyboard
+      user is never trapped inside it.
+   Both read the same .expanded class the template's own click handler toggles, so
+   this observes state rather than duplicating the toggle logic.
+--------------------------------------------------------------------------- */
+(function ($) {
+  "use strict";
+
+  $(function () {
+    var $wrapper = $(".mobile-nav__wrapper");
+    var $trigger = $(".main-menu .mobile-nav__toggler");
+
+    if (!$wrapper.length || !$trigger.length) {
+      return;
+    }
+
+    var syncExpandedState = function () {
+      $trigger.attr("aria-expanded", $wrapper.hasClass("expanded") ? "true" : "false");
+    };
+
+    // The template binds its own click handler to every .mobile-nav__toggler (the
+    // header button, the close button and the backdrop). Run after it so the class
+    // has already been toggled.
+    $(document).on("click", ".mobile-nav__toggler", function () {
+      window.setTimeout(syncExpandedState, 0);
+    });
+
+    $(document).on("keydown", function (e) {
+      if ((e.key === "Escape" || e.keyCode === 27) && $wrapper.hasClass("expanded")) {
+        $wrapper.removeClass("expanded");
+        $("body").removeClass("locked");
+        syncExpandedState();
+        $trigger.trigger("focus");
+      }
+    });
+
+    syncExpandedState();
+  });
+})(jQuery);
