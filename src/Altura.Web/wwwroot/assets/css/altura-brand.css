@@ -1002,3 +1002,66 @@ span.altura-field-error { display: block; color: #c0392b; font-size: 14px; margi
     /* Close the gap between the section heading and the first card. */
     .feauters-two .section-title { margin-bottom: 26px; }
 }
+
+/* =====================================================================
+   TABLET (768-1199px) — hero width and About image width
+   -----------------------------------------------------------------
+   Measured defects on iPad portrait (768/834) and landscape (1024/1194):
+
+   * .banner-one__content was capped at max-width 350px (768-991) / 400px (992-1199), so the
+     49px/60px heading had only 250-300px to work with and broke onto FOUR lines, while 355px of the
+     720px container sat empty in portrait (the banner photo is hidden below 992px).
+   * The heading's two <br> elements were only hidden below 768px, so they forced further breaks.
+   * .about-one__left carries a hard-coded width:570px / max-width:570px from the template. In
+     portrait the column offers 690px, so both About images were pinned to 570px with a 15px gap on
+     the left and 135px on the right. In landscape the >=992px "layered" treatment then sized them
+     72% / 62% of that 570px box (410px and 353px, offset right, 300px and 240px tall), leaving
+     535px empty to the right and two different heights.
+
+   Desktop (>=1200px) and phones (<768px) are deliberately untouched; both were already correct.
+   No font, size, colour or brand value is changed here — only widths, the forced line breaks and
+   the two tablet image heights.
+   ===================================================================== */
+@media (min-width: 768px) and (max-width: 1199px) {
+    /* Let the hero heading and supporting text use the content width. */
+    .banner-one__content { max-width: none; }
+
+    /* Allow the heading to wrap naturally instead of at the authored break points. */
+    .banner-one__content .section-title h1 br,
+    .banner-one__content .section-title h2 br { display: none; }
+
+    /* Drop the template's fixed 570px inner width so the About column fills the grid column.
+       Scoped to the home section; the About page (.about-one--about) has no image column. */
+    .about-one:not(.about-one--about) .about-one__left {
+        width: auto;
+        max-width: none;
+    }
+
+    /* Both images span the column with equal left/right gutters, matching heights, the same
+       12px radius, and object-fit: cover so neither is distorted. */
+    .about-one:not(.about-one--about) .about-one__left-img img,
+    .about-one:not(.about-one--about) .about-one__video-gallery img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    /* Landscape only: the banner photo still bleeds in from the right here, so stop the text short
+       of it rather than running underneath. 68% leaves a clear gap before the photo at 1024px and
+       1194px while giving the heading enough room to settle on two lines instead of four. */
+    .banner-one__content { max-width: 68%; }
+
+    /* Replace the >=992px desktop "layered" About treatment (72% / 62% offset / -80px overlap) with
+       the same clean full-width stack used in portrait. Declared after that block, so it wins. */
+    .about-one:not(.about-one--about) .about-one__left-img,
+    .about-one:not(.about-one--about) .about-one__left-bottom,
+    .about-one:not(.about-one--about) .about-one__video-gallery {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+    .about-one:not(.about-one--about) .about-one__left-bottom { margin-top: 20px; }
+}
